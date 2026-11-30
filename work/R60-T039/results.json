@@ -1,0 +1,116 @@
+{
+  "task": "R60-T039",
+  "description": "Respect motion and focus preferences: public/movie-watchlist",
+  "page": "public/movie-watchlist/index.html",
+  "anchors": [
+    "#search-input",
+    "#search-btn",
+    "#movie-result",
+    "#stats-bar"
+  ],
+  "toolVersions": {
+    "node": "v26.13.1",
+    "playwright": "1.65.1"
+  },
+  "timestamp": "2026-11-30T19:19:53.948Z",
+  "results": {
+    "passed": 9,
+    "failed": 0,
+    "checks": [
+      {
+        "name": "Source anchors present",
+        "status": "PASS",
+        "expected": {
+          "all": true
+        },
+        "actual": {
+          "searchInput": true,
+          "searchBtn": true,
+          "movieResult": true,
+          "statsBar": true
+        }
+      },
+      {
+        "name": "Desktop keyboard focus indicators",
+        "status": "PASS",
+        "expected": {
+          "activeId": "search-btn",
+          "outlineWidth": "2px"
+        },
+        "actual": {
+          "activeId": "search-btn",
+          "btnOutline": {
+            "style": "solid",
+            "width": "2px",
+            "color": "rgb(56, 189, 248)"
+          },
+          "inputFocusBox": "rgba(56, 189, 248, 0.1) 0px 0px 0px 1.22659px"
+        }
+      },
+      {
+        "name": "No page errors (desktop focus)",
+        "status": "PASS",
+        "expected": 0,
+        "actual": 0
+      },
+      {
+        "name": "Reduced-motion media query applied",
+        "status": "PASS",
+        "expected": {
+          "matchesReduced": true,
+          "transitionDuration": "<=0.001s"
+        },
+        "actual": {
+          "matchesReduced": true,
+          "transitionDuration": "1e-05s"
+        }
+      },
+      {
+        "name": "Watchlist usable under reduced motion",
+        "status": "PASS",
+        "expected": {
+          "resultTitle": "Inception",
+          "badgeCount": "1"
+        },
+        "actual": {
+          "resultTitle": "Inception",
+          "badgeCount": "1",
+          "cardAnimDuration": "1e-05s"
+        }
+      },
+      {
+        "name": "No page errors (reduced motion)",
+        "status": "PASS",
+        "expected": 0,
+        "actual": 0
+      },
+      {
+        "name": "Mobile keyboard focus indicator (375x812)",
+        "status": "PASS",
+        "expected": {
+          "activeId": "search-btn",
+          "outlineWidth": "2px"
+        },
+        "actual": {
+          "activeId": "search-btn",
+          "btnOutline": {
+            "style": "solid",
+            "width": "2px"
+          }
+        }
+      },
+      {
+        "name": "No horizontal overflow at 375px",
+        "status": "PASS",
+        "expected": true,
+        "actual": true
+      },
+      {
+        "name": "No page errors (mobile)",
+        "status": "PASS",
+        "expected": 0,
+        "actual": 0
+      }
+    ]
+  }
+}

@@ -113,7 +113,16 @@ git clone https://github.com/100_days_100_project.git
 cd movie-watchlist
 ```
 
-3. Open `index.html` in your browser or run using Live Server.
+3. Start a local HTTP server from the repository root (`npm run dev`) and open `http://localhost:3000/public/movie-watchlist/index.html`.
+
+### Motion & Focus Preferences + Automated Regression
+- **Reduced motion:** `@media (prefers-reduced-motion: reduce)` in `style.css` disables hover/active transforms and collapses animation/transition durations while keeping all controls and information usable.
+- **Keyboard focus:** `input:focus` and `button:focus-visible` provide a visible `#38bdf8` focus ring at both desktop and mobile widths.
+- **Run regression check:**
+
+```bash
+node tests/course/r60-t039.mjs
+```
 
 ---
 
