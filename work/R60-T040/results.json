@@ -1,0 +1,135 @@
+{
+  "task": "R60-T040",
+  "description": "Catch a plausible UI regression: public/StatisticsDashboard",
+  "page": "public/StatisticsDashboard/index.html",
+  "anchors": [
+    "#totalGamesInput",
+    "#xWinsInput",
+    "#oWinsInput",
+    "#drawsInput"
+  ],
+  "toolVersions": {
+    "node": "v26.13.1",
+    "playwright": "1.65.1"
+  },
+  "timestamp": "2026-11-30T20:06:18.300Z",
+  "results": {
+    "passed": 10,
+    "failed": 0,
+    "checks": [
+      {
+        "name": "Baseline anchors & initial values",
+        "status": "PASS",
+        "expected": {
+          "total": "0",
+          "x": "0",
+          "o": "0",
+          "draws": "0",
+          "winRate": "0%"
+        },
+        "actual": {
+          "total": "0",
+          "x": "0",
+          "o": "0",
+          "draws": "0",
+          "winRate": "0%"
+        }
+      },
+      {
+        "name": "Live summary & win rate update",
+        "status": "PASS",
+        "expected": {
+          "totalDisplay": "10",
+          "winRate": "60.0%"
+        },
+        "actual": {
+          "totalDisplay": "10",
+          "xDisplay": "6",
+          "oDisplay": "2",
+          "drawsDisplay": "2",
+          "winRate": "60.0%"
+        }
+      },
+      {
+        "name": "Save statistics & localStorage",
+        "status": "PASS",
+        "expected": {
+          "saveMsg": "Statistics saved successfully.",
+          "stored": {
+            "total": 10,
+            "xWins": 6,
+            "oWins": 2,
+            "draws": 2
+          }
+        },
+        "actual": {
+          "saveMsg": "Statistics saved successfully.",
+          "stored": {
+            "total": 10,
+            "xWins": 6,
+            "oWins": 2,
+            "draws": 2
+          }
+        }
+      },
+      {
+        "name": "Validation rejects total < wins + draws",
+        "status": "PASS",
+        "expected": "Total Games cannot be less than Wins + Draws.",
+        "actual": "Total Games cannot be less than Wins + Draws."
+      },
+      {
+        "name": "Reset statistics restores zeros",
+        "status": "PASS",
+        "expected": {
+          "total": "0",
+          "winRate": "0%"
+        },
+        "actual": {
+          "total": "0",
+          "winRate": "0%"
+        }
+      },
+      {
+        "name": "No page errors (correct page)",
+        "status": "PASS",
+        "expected": 0,
+        "actual": 0
+      },
+      {
+        "name": "Desktop grid layout (1280x800)",
+        "status": "PASS",
+        "expected": {
+          "display": "grid",
+          "cols": ">=2"
+        },
+        "actual": {
+          "dDisplay": "grid",
+          "dCols": 3
+        }
+      },
+      {
+        "name": "Mobile single-column layout (375x812)",
+        "status": "PASS",
+        "expected": {
+          "cols": 1
+        },
+        "actual": {
+          "mCols": 1
+        }
+      },
+      {
+        "name": "Deliberate mutation fails for intended behavioral reason",
+        "status": "PASS",
+        "expected": "Assertion fails with totalGamesDisplay \"0\" instead of \"10\"",
+        "actual": "Expected totalGamesDisplay \"10\", got \"0\"\n\n'0' !== '10'\n"
+      },
+      {
+        "name": "No page errors (mutated fixture)",
+        "status": "PASS",
+        "expected": 0,
+        "actual": 0
+      }
+    ]
+  }
+}

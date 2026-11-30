@@ -58,9 +58,21 @@ cd Statistics-Dashboard
 
 ### Run the project
 
-Simply open the **index.html** file in your preferred web browser.
+Start a local HTTP server from the repository root:
 
-No additional setup or dependencies are required.
+```bash
+npm run dev
+```
+
+Then open `http://localhost:3000/public/StatisticsDashboard/index.html`.
+
+### Run Automated Regression
+
+```bash
+node tests/course/r60-t040.mjs
+```
+
+Verifies live summary updates (`#totalGamesInput`, `#xWinsInput`, `#oWinsInput`, `#drawsInput`), `#saveStats`/`#resetStats` persistence, validation, responsive grid layout, and a temporary fixture mutation check (confirming broken `input` event binding is caught). Exits `0` on pass and non-zero on failure.
 
 ---
 
