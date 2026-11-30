@@ -11,6 +11,10 @@ let players = [
 let currentPlayer = 0;
 let gameActive = false;
 let isAnimating = false;
+let aiEnabled = false;
+let startTimerId = null;
+let aiTurnTimerId = null;
+let confettiTimerId = null;
 
 // ===== AUDIO =====
 const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -290,6 +294,7 @@ function renderTokens() {
 
     ps.forEach(p => {
       const tok = document.createElement('div');
+      tok.className = 'token';
       tok.style.cssText = `
         width:${cs*0.4}px;height:${cs*0.4}px;border-radius:50%;
         background:${p.color};display:flex;align-items:center;justify-content:center;
@@ -331,11 +336,23 @@ function startGame() {
   document.getElementById('setup-screen').classList.remove('active');
   document.getElementById('game-screen').classList.add('active');
 
+  if (startTimerId) {
+    clearTimeout(startTimerId);
+    startTimerId = null;
+  }
+  if (aiTurnTimerId) {
+    clearTimeout(aiTurnTimerId);
+    aiTurnTimerId = null;
+  }
+
   gameActive = true;
+  isAnimating = false;
   currentPlayer = 0;
   players.forEach(p => { p.pos = 1; p.moves = 0; });
+  document.getElementById('history-log').innerHTML = '';
 
-  setTimeout(() => {
+  startTimerId = setTimeout(() => {
+    startTimerId = null;
     drawBoard();
     renderTokens();
     updateUI();
@@ -343,7 +360,10 @@ function startGame() {
 
     // If AI is enabled and AI goes first (rare case if you want AI as Player 1)
     if (aiEnabled && currentPlayer === 1) {
-      setTimeout(() => rollDice(), 800);
+      aiTurnTimerId = setTimeout(() => {
+        aiTurnTimerId = null;
+        rollDice();
+      }, 800);
     }
   }, 100);
 }
@@ -455,9 +475,11 @@ async function processMove(roll) {
   updateUI();
 
   if (aiEnabled && currentPlayer === 1 && gameActive) {
-    setTimeout(() => {
-      rollDice(); 
-    }, 1000); 
+    if (aiTurnTimerId) clearTimeout(aiTurnTimerId);
+    aiTurnTimerId = setTimeout(() => {
+      aiTurnTimerId = null;
+      rollDice();
+    }, 1000);
   }
 }
 
@@ -488,9 +510,18 @@ function addLog(msg, type = '') {
 }
 
 // ===== CONFETTI =====
-function launchConfetti() {
+function clearConfetti() {
+  if (confettiTimerId) {
+    clearTimeout(confettiTimerId);
+    confettiTimerId = null;
+  }
   const container = document.getElementById('confetti-container');
-  container.innerHTML = '';
+  if (container) container.innerHTML = '';
+}
+
+function launchConfetti() {
+  clearConfetti();
+  const container = document.getElementById('confetti-container');
   const colors = ['#ff6b6b','#4ecdc4','#ffe66d','#a29bfe','#fd79a8','#55efc4','#fdcb6e'];
   for (let i = 0; i < 120; i++) {
     const piece = document.createElement('div');
@@ -507,7 +538,10 @@ function launchConfetti() {
     `;
     container.appendChild(piece);
   }
-  setTimeout(() => { container.innerHTML = ''; }, 4000);
+  confettiTimerId = setTimeout(() => {
+    confettiTimerId = null;
+    container.innerHTML = '';
+  }, 4000);
 }
 
 // ===== WINNER =====
@@ -518,16 +552,34 @@ function showWinner(player) {
   document.getElementById('winner-stats').textContent = `Finished in ${player.moves} moves! 🎉`;
 }
 
+function clearGameTimers() {
+  if (startTimerId) {
+    clearTimeout(startTimerId);
+    startTimerId = null;
+  }
+  if (aiTurnTimerId) {
+    clearTimeout(aiTurnTimerId);
+    aiTurnTimerId = null;
+  }
+  clearConfetti();
+}
+
 function newGame() {
+  clearGameTimers();
+  gameActive = false;
+  isAnimating = false;
   document.getElementById('winner-screen').classList.remove('active');
+  document.getElementById('game-screen').classList.remove('active');
   document.getElementById('setup-screen').classList.add('active');
   players.forEach(p => { p.pos = 1; p.moves = 0; });
   document.getElementById('history-log').innerHTML = '';
+  document.getElementById('board-grid').innerHTML = '';
   document.getElementById('p1-name').value = '';
   document.getElementById('p2-name').value = '';
 }
 
 function restartGame() {
+  clearGameTimers();
   document.getElementById('winner-screen').classList.remove('active');
   document.getElementById('game-screen').classList.add('active');
   players.forEach(p => { p.pos = 1; p.moves = 0; });
@@ -536,7 +588,8 @@ function restartGame() {
   isAnimating = false;
   document.getElementById('history-log').innerHTML = '';
   document.getElementById('dice').textContent = '🎲';
-  setTimeout(() => {
+  startTimerId = setTimeout(() => {
+    startTimerId = null;
     drawBoard();
     renderTokens();
     updateUI();

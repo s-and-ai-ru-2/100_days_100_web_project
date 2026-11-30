@@ -173,3 +173,13 @@ This project is open-source and available under the MIT License.
 ---
 
 Made with ❤️ using JavaScript.
+
+---
+
+## 🧪 Automated DOM Lifecycle Checks
+
+From the repository root, run the Playwright lifecycle regression test (verifies repeated initialization, restart/new-game timer cleanup, confetti node deduplication, and theme toggle behavior):
+
+```bash
+node tests/course/r60-t034.mjs
+```
