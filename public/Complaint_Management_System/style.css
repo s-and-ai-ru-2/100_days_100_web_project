@@ -1048,3 +1048,11 @@ body {
     font-size: 24px;
     cursor: pointer;
 }
+/* Keyboard Focus Visibility */
+.nav-item:focus-visible,
+.user-profile:focus-visible,
+.btn:focus-visible,
+.close-btn:focus-visible {
+    outline: 2px solid #6366f1;
+    outline-offset: 2px;
+}

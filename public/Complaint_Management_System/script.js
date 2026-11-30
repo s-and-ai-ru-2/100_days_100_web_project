@@ -126,9 +126,22 @@ console.log(this.profileModal);
 console.log(this.saveProfileBtn);
 
 if (this.userProfile) {
-    this.userProfile.addEventListener("click", () => {
+    const openProfileModal = () => {
         this.profileModal.classList.remove("hidden");
-console.log(this.profileModal);
+        if (this.profileName) this.profileName.focus();
+    };
+    this.userProfile.addEventListener("click", openProfileModal);
+    this.userProfile.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            openProfileModal();
+        }
+    });
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && this.profileModal && !this.profileModal.classList.contains("hidden")) {
+            this.profileModal.classList.add("hidden");
+            this.userProfile.focus();
+        }
     });
 }
 
