@@ -26,34 +26,46 @@ SQL Visualiser is an interactive web application that helps users understand SQL
 ## 📂 Project Structure
 
 ```text
-SQLVisualiser/
+SQLVisulizer/
 │
 ├── index.html
-├── style.css
-├── script.js
+├── css/styles.css
+├── js/
+│   ├── app.js
+│   ├── data/
+│   ├── engine/
+│   ├── parser/sqlParser.js
+│   ├── ui/
+│   └── visualizer/
+├── package.json
 └── README.md
 ```
 
 ---
 
-## 🚀 Installation
+## 🚀 Run & Test Locally
 
-Clone the repository
-
-```bash
-git clone <repository-url>
-```
-
-Navigate to the project
+- **Page entry point:** `public/SQLVisulizer/index.html`
+- **Start local server (from `public/SQLVisulizer` or repo root):**
 
 ```bash
-cd SQLVisualiser
+npm start
 ```
 
-Run locally
+Then open `http://localhost:3000/index.html` (or `http://localhost:3000/public/SQLVisulizer/index.html` from repo root).
 
-- Open `index.html`
-- OR use Live Server in Visual Studio Code
+### Safe Text Rendering Contract
+- User SQL text in `#sql-editor` is escaped (`&`, `<`, `>`) by `highlightSQL()` before rendering `<span class="hl-*">` tokens in `#editor-highlight`.
+- Error messages (`#parse-error`), toast notifications, table titles (`#table-list` modal), and table cell values (`#viz-content`) are inserted via `textContent`, so HTML-like strings such as `<img src=x onerror="window.__xss=1">` appear strictly as text without injecting elements or executing handlers.
+- Intended rich HTML is restricted to `highlightSQL()` span wrappers in `#editor-highlight` and engine-generated `<strong>` tags in `#explanation-text`.
+
+### Run Automated Regression
+
+```bash
+node tests/course/r60-t038.mjs
+```
+
+Exits `0` when all assertions pass; exits non-zero on failure or unexpected page errors.
 
 ---
 
