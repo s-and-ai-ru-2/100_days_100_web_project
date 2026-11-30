@@ -1,0 +1,110 @@
+{
+  "task": "R60-T048",
+  "baseline": {
+    "page": "public/glassmorphism_login_page/index.html",
+    "observations": [
+      "The original page has a password input and visibility toggle, but no user-text preview region.",
+      "The password field accepts the HTML-like fixture as a value.",
+      "Revealing and masking the password preserves its value.",
+      "No alert was observed during manual baseline testing."
+    ]
+  },
+  "changedBehavior": {
+    "page": "public/glassmorphism_login_page/safe-text-demo.html",
+    "implementation": "fixtureOutput.textContent = fixtureInput.value",
+    "observations": [
+      "The fixture appears literally in the output.",
+      "No injected element is created.",
+      "The fixture onerror handler does not call alert()."
+    ]
+  },
+  "date": "2026-11-30T13:12:27.715Z",
+  "pageUrls": {
+    "login": "http://127.0.0.1:65441/public/glassmorphism_login_page/index.html",
+    "companion": "http://127.0.0.1:65441/public/glassmorphism_login_page/safe-text-demo.html"
+  },
+  "versions": {
+    "node": "v26.13.1",
+    "playwright": "1.65.1",
+    "chromium": "159.0.8154.6"
+  },
+  "testInputs": {
+    "viewport": {
+      "width": 1280,
+      "height": 900
+    },
+    "fixture": "Fixture v1.0: <img src=x onerror=alert(1)>",
+    "login": {
+      "input": "#password",
+      "toggle": "#togglePassword",
+      "expectedTypeTransitions": [
+        "password",
+        "text",
+        "password"
+      ]
+    },
+    "companion": {
+      "input": "#fixture-input",
+      "submit": "#render-text",
+      "output": "#fixture-output",
+      "expectedChildElementCount": 0,
+      "expectedImageCount": 0,
+      "expectedAlertCalls": 0
+    }
+  },
+  "layout": {
+    "cardWidth": 520,
+    "cardHeight": 619,
+    "inputWidth": 448,
+    "outputWidth": 448,
+    "outputHeight": 85,
+    "whiteSpace": "pre-wrap",
+    "overflowWrap": "anywhere"
+  },
+  "checks": [
+    {
+      "description": "Password input preserves fixture and toggles password → text → password",
+      "expected": "Exact value preserved; both visibility transitions work",
+      "actual": "Exact value preserved; both visibility transitions work"
+    },
+    {
+      "description": "Password input does not execute the fixture alert handler",
+      "expected": "0 alert calls",
+      "actual": "0 alert calls"
+    },
+    {
+      "description": "HTML-like fixture appears exactly as literal text",
+      "expected": "Fixture v1.0: <img src=x onerror=alert(1)>",
+      "actual": "Fixture v1.0: <img src=x onerror=alert(1)>"
+    },
+    {
+      "description": "Rendering creates no injected HTML element",
+      "expected": "0 child elements and 0 img elements",
+      "actual": "0 child elements and 0 img elements"
+    },
+    {
+      "description": "Fixture onerror handler does not execute alert()",
+      "expected": "0 alert calls",
+      "actual": "0 alert calls"
+    },
+    {
+      "description": "Companion page has measurable layout and safe text wrapping",
+      "expected": "Positive dimensions; pre-wrap; overflow-wrap anywhere",
+      "actual": "{\"cardWidth\":520,\"cardHeight\":619,\"inputWidth\":448,\"outputWidth\":448,\"outputHeight\":85,\"whiteSpace\":\"pre-wrap\",\"overflowWrap\":\"anywhere\"}"
+    },
+    {
+      "description": "No uncaught browser page errors",
+      "expected": "0 page errors",
+      "actual": "0 page errors"
+    }
+  ],
+  "alertCalls": {
+    "login": [],
+    "companion": []
+  },
+  "browserPageErrors": [],
+  "screenshots": [
+    "evidence/login-password-toggle.png",
+    "evidence/safe-text-demo.png"
+  ]
+}
