@@ -1,0 +1,22 @@
+fixture: search with no matches (mock data)
+  ✓ baseline data renders 9 cards (4 live/upcoming + 5 recent)
+  ✓ search "zzzz" shows a "No matches" message in every section
+  ✓ a partial match shows the message only where nothing matches
+  ✓ clearing the search recovers all cards and removes the messages
+  ✓ #toggleTheme still toggles the theme
+  ✓ mock mode: no page errors and no network requests
+fixture: API returns HTTP 500, then the restored fixture
+  ✓ live and upcoming show an error alert with a "Try again" button
+  ✓ recent matches are not stuck on "Loading…" after the failure
+  ✓ only the expected, handled errors are logged (no uncaught error)
+  ✓ "Try again" with the restored fixture recovers
+  ✓ API mode: no requests other than the API fixture
+fixture: API returns an empty list
+  ✓ empty data shows "No live matches" and "No upcoming fixtures"
+  ✓ empty data: no page errors
+fixture: search typed while loading (mock data)
+  ✓ a search typed before data arrives is applied to the rendered cards
+  ✓ search-during-load: no page errors
+
+15 passed, 0 failed
+exit=0

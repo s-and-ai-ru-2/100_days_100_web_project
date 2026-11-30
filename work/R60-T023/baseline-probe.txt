@@ -1,0 +1,18 @@
+# Baseline probe of the original page with USE_MOCK_DATA rewritten to false (API -> HTTP 500)
+search-empty [
+  'live-matches: visibleCards=0 text=""',
+  'upcoming-matches: visibleCards=0 text=""',
+  'recent-matches: visibleCards=0 text=""'
+]
+errs []
+api-500 [
+  'live-matches: "Failed to load live matches." buttons=0',
+  'upcoming-matches: "Failed to load upcoming fixtures." buttons=0',
+  'recent-matches: "Loading recent matches..." buttons=0'
+]
+errs [
+  'Failed to load resource: the server responded with a status of 500 (Internal Server Error)',
+  'Error: Failed to fetch data\n' +
+    '    at fetchMatches (http://127.0.0.1:8765/public/Cricket-Scorecard/script.js:159:15)'
+]
+typed-during-load visible India vs Australia, 1st Test | England vs South Africa, 3rd ODI | Pakistan vs New Zealand, 1st T20I | West Indies vs Sri Lanka, 2nd Test | India vs England, 2nd ODI | Australia vs South Africa, 1st T20I | Pakistan vs Sri Lanka, 3rd Test | West Indies vs Bangladesh, 2nd ODI | Sri Lanka vs Afghanistan, 1st T20I

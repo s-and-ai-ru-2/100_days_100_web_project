@@ -21,4 +21,14 @@ A web application to track live cricket scores and upcoming fixtures across the 
    - Set `const USE_MOCK_DATA = false;`.
 
 ## Author
-@madhavcodes25   
+@madhavcodes25
+
+## Empty / error state check (R60-T023)
+The page shows a "No matches" message when a search finds nothing, and a "Try again" button if the API request fails. Run the automated check from the repository root:
+
+```bash
+npm i --no-save playwright && npx playwright install chromium
+node tests/course/r60-t023.mjs
+```
+
+The test starts its own local static server and serves API responses from `tests/course/fixtures/r60-t023/`, so no API key or network is needed. It exits non-zero if any assertion fails.
