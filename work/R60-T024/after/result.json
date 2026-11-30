@@ -1,0 +1,55 @@
+{
+  "page": "/public/minimalist-kanban-board/index.html",
+  "passed": 12,
+  "failed": 0,
+  "results": [
+    {
+      "name": "seeded board renders once with matching counters",
+      "ok": true
+    },
+    {
+      "name": "loading app.js a second time does not throw",
+      "ok": true
+    },
+    {
+      "name": "listener counts are unchanged after the second initialisation",
+      "ok": true
+    },
+    {
+      "name": "cards are not duplicated by the second initialisation",
+      "ok": true
+    },
+    {
+      "name": "#themeToggleBtn: one click flips the theme once, a second click restores it",
+      "ok": true
+    },
+    {
+      "name": "#addCardBtn → Enter twice on \"Confirm Task\" creates exactly one card",
+      "ok": true
+    },
+    {
+      "name": "two cards created in the same millisecond get distinct ids",
+      "ok": true
+    },
+    {
+      "name": "deleting one of those cards removes exactly one",
+      "ok": true
+    },
+    {
+      "name": "dragging a card into the same lane twice keeps one node and correct counters",
+      "ok": true
+    },
+    {
+      "name": "reload re-renders from storage without duplicates",
+      "ok": true
+    },
+    {
+      "name": "cleanup: no page timers left running",
+      "ok": true
+    },
+    {
+      "name": "no unexpected page errors",
+      "ok": true
+    }
+  ]
+}

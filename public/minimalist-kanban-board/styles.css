@@ -333,13 +333,20 @@ html[data-theme="dark"] .moon-icon {
   align-items: center;
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.2s ease;
+  transition:
+    opacity 0.2s ease,
+    visibility 0s linear 0.2s;
   z-index: 100;
+  /* A closed modal must not keep keyboard focus: its Confirm button
+     stayed operable and Enter created duplicate cards. */
+  visibility: hidden;
 }
 
 .modal-overlay.active {
   opacity: 1;
   pointer-events: auto;
+  visibility: visible;
+  transition: opacity 0.2s ease;
 }
 
 .modal-card {

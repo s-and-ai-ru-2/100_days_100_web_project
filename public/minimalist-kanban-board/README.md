@@ -141,3 +141,14 @@ This project is licensed under the MIT License.
 ## 👨‍💻 Author
 
 If you found this project helpful, consider giving it a ⭐ on GitHub!
+
+## 🔁 Repeat-initialisation check (R60-T024)
+
+Initialising the board twice, double-submitting the "Confirm Task" button or creating two tasks in the same millisecond must not duplicate cards or event handlers. Run the automated check from the repository root:
+
+```bash
+npm i --no-save playwright && npx playwright install chromium
+node tests/course/r60-t024.mjs
+```
+
+The test starts its own local static server, seeds `localStorage`, and exits non-zero if any assertion fails.

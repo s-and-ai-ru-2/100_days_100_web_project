@@ -1,0 +1,21 @@
+# Mutation check: fixed app.js with only the init guard line removed
+first initialisation
+  ✓ seeded board renders once with matching counters
+second initialisation (app.js loaded again)
+  ✓ loading app.js a second time does not throw
+  ✗ listener counts are unchanged after the second initialisation
+      Expected values to be strictly deep-equal:
+  ✓ cards are not duplicated by the second initialisation
+repeated interactions
+  ✗ #themeToggleBtn: one click flips the theme once, a second click restores it
+      theme did not change (handler bound an even number of times?)
+  ✓ #addCardBtn → Enter twice on "Confirm Task" creates exactly one card
+  ✓ two cards created in the same millisecond get distinct ids
+  ✓ deleting one of those cards removes exactly one
+  ✓ dragging a card into the same lane twice keeps one node and correct counters
+  ✓ reload re-renders from storage without duplicates
+  ✓ cleanup: no page timers left running
+  ✓ no unexpected page errors
+
+10 passed, 2 failed
+exit=1
