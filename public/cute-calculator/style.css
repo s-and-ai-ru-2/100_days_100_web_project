@@ -183,6 +183,19 @@ body::after {
 .history-item:last-child { border-bottom: none; }
 .history-item:hover { color: #5b21b6; }
  
+/* Shown only when localStorage is unavailable (see showStorageFallback in script.js) */
+.history-storage-note {
+  font-size: 12px;
+  line-height: 1.4;
+  color: #9d174d;
+  background: rgba(252, 231, 243, 0.8);
+  border-radius: 10px;
+  padding: 6px 8px;
+  margin: 4px 0 6px;
+  text-align: left;
+}
+.history-storage-note[hidden] { display: none; }
+
 .history-empty {
   font-size: 13px;
   color: #c4b5fd;

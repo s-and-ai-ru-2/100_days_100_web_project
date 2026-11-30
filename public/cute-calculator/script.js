@@ -6,7 +6,9 @@ const clearHistoryBtn = document.getElementById("clearHistoryBtn");
 const clearHistoryOverlay = document.getElementById("clearHistoryOverlay");
 const cancelClearHistory = document.getElementById("cancelClearHistory");
 const confirmClearHistory = document.getElementById("confirmClearHistory");
- 
+const historyStorageNote = document.getElementById("historyStorageNote");
+const clearHistoryMessage = document.getElementById("clearHistoryMessage");
+
 let history = [];
 let justCalculated = false;
 let historyOpen = false;
@@ -30,8 +32,42 @@ document.querySelectorAll("button").forEach(btn => {
   });
 });
 
+/* ── Feature detection: can this browser persist history? ── */
+// localStorage can be missing, blocked (site data disabled) or throw on write
+// (private mode / zero quota). Detect it once with a real write instead of
+// assuming the API exists.
+function detectStorage() {
+  try {
+    const probeKey = "__cuteCalculatorProbe";
+    window.localStorage.setItem(probeKey, "1");
+    window.localStorage.removeItem(probeKey);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+const storageAvailable = detectStorage();
+
+/* ── Make the unsupported path explicit to the user ── */
+function showStorageFallback() {
+  historyPanel.dataset.storage = storageAvailable ? "available" : "unavailable";
+  if (storageAvailable) return;
+
+  historyStorageNote.textContent =
+    "Saving is unavailable in this browser, so history is kept for this session only.";
+  historyStorageNote.hidden = false;
+  clearHistoryMessage.textContent =
+    "This will remove the calculations from this session.";
+}
+
 /* ── Saved history helpers ── */
 function loadHistory() {
+  if (!storageAvailable) {
+    history = [];
+    return;
+  }
+
   try {
     const savedHistory = JSON.parse(localStorage.getItem(HISTORY_STORAGE_KEY));
     history = Array.isArray(savedHistory) ? savedHistory.slice(0, 10) : [];
@@ -41,6 +77,7 @@ function loadHistory() {
 }
 
 function saveHistory() {
+  if (!storageAvailable) return;
   try {
     localStorage.setItem(HISTORY_STORAGE_KEY, JSON.stringify(history));
   } catch {
@@ -50,6 +87,10 @@ function saveHistory() {
 
 function clearStoredHistory() {
   history = [];
+  if (!storageAvailable) {
+    renderHistory();
+    return;
+  }
   try {
     localStorage.removeItem(HISTORY_STORAGE_KEY);
   } catch {
@@ -271,10 +312,16 @@ document.addEventListener("keydown", e => {
   if (e.key >= "0" && e.key <= "9")                   appendValue(e.key);
   else if (["+", "-", "*", "/", ".", "(", ")"].includes(e.key)) appendValue(e.key);
   else if (e.key === "%")                              appendValue("%");
-  else if (e.key === "Enter" || e.key === "=")         calculate();
+  else if (e.key === "Enter" || e.key === "=") {
+    // Stop Enter from also "clicking" a focused calculator button, which
+    // would run the calculation a second time and add a duplicate history entry.
+    e.preventDefault();
+    calculate();
+  }
   else if (e.key === "Backspace")                      deleteLast();
   else if (e.key === "Escape")                         clearDisplay();
 });
 
+showStorageFallback();
 loadHistory();
 renderHistory();

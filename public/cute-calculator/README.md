@@ -9,7 +9,8 @@ A themed calculator with button animations, keyboard support, expression preview
 * Supports arithmetic operations, parentheses, decimals, and percentages.
 * Shows a formatted expression preview above the input.
 * Provides clear, delete, and equals controls.
-* Tracks the last ten calculations in an in-memory history panel.
+* Saves the last ten calculations in `localStorage`, so history survives a page reload.
+* If browser storage is unavailable (blocked site data, private mode, zero quota), the history panel says so and keeps history for the current session only.
 * Lets users reuse a previous result by selecting it from history.
 * Includes keyboard shortcuts for numbers, operators, Enter, Backspace, and Escape.
 
@@ -36,13 +37,20 @@ cute-calculator/
 2. Navigate to `public/cute-calculator`.
 3. Open `index.html` in a browser.
 
+## Tests
+
+A Playwright regression check covers the history feature with storage available and unavailable:
+
+```bash
+node tests/course/r60-t026.mjs
+```
+
 ## Screenshots
 
 > Screenshots can be added here.
 
 ## Future Enhancements
 
-* Persist calculation history in `localStorage`.
 * Add scientific calculator functions such as square root and powers.
 
 ## Author / Contributor

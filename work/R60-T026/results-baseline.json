@@ -1,0 +1,473 @@
+{
+  "task": "R60-T026",
+  "page": "/public/cute-calculator/index.html",
+  "label": "baseline",
+  "negativeControl": false,
+  "timestamp": "2026-11-30T10:39:57.025Z",
+  "toolVersions": {
+    "node": "v22.23.5",
+    "playwright": "1.63.0",
+    "chromium": "158.0.8127.36",
+    "python": "Python 3.13.18",
+    "os": "Linux 6.18.44-fc-v880 x64"
+  },
+  "totals": {
+    "checks": 38,
+    "passed": 25,
+    "failed": 13
+  },
+  "optionalRealDevice": "Not required: storage loss is stubbed. No real-device results recorded.",
+  "results": [
+    {
+      "scenario": "feature-present",
+      "check": "anchors exist and #expression/#display visible",
+      "input": "page load",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "scenario": "feature-present",
+      "check": "initial state: empty display, clear disabled",
+      "input": "page load",
+      "expected": {
+        "display": "",
+        "expression": "",
+        "clearDisabled": true
+      },
+      "actual": {
+        "display": "",
+        "expression": "",
+        "clearDisabled": true
+      },
+      "pass": true
+    },
+    {
+      "scenario": "feature-present",
+      "check": "#expression previews typed input",
+      "input": "click 7 + 8",
+      "expected": "7+8",
+      "actual": "7+8",
+      "pass": true
+    },
+    {
+      "scenario": "feature-present",
+      "check": "#display shows result",
+      "input": "click 7 + 8 =",
+      "expected": "15",
+      "actual": "15",
+      "pass": true
+    },
+    {
+      "scenario": "feature-present",
+      "check": "#expression shows finished expression",
+      "input": "click 7 + 8 =",
+      "expected": "7+8 =",
+      "actual": "7+8 =",
+      "pass": true
+    },
+    {
+      "scenario": "feature-present",
+      "check": "keyboard input calculates",
+      "input": "type 9*3 Enter",
+      "expected": "27",
+      "actual": "27",
+      "pass": true
+    },
+    {
+      "scenario": "feature-present",
+      "check": "history persisted to localStorage",
+      "input": "after two calculations",
+      "expected": [
+        {
+          "expr": "9*3",
+          "result": "27"
+        },
+        {
+          "expr": "7+8",
+          "result": "15"
+        }
+      ],
+      "actual": [
+        {
+          "expr": "27",
+          "result": "27"
+        },
+        {
+          "expr": "9*3",
+          "result": "27"
+        },
+        {
+          "expr": "7+8",
+          "result": "15"
+        }
+      ],
+      "pass": false,
+      "error": "assertion failed"
+    },
+    {
+      "scenario": "feature-present",
+      "check": "#historyPanel lists entries (newest first)",
+      "input": "open history",
+      "expected": [
+        "9×3 = 27",
+        "7+8 = 15"
+      ],
+      "actual": [
+        "27 = 27",
+        "9×3 = 27",
+        "7+8 = 15"
+      ],
+      "pass": false,
+      "error": "assertion failed"
+    },
+    {
+      "scenario": "feature-present",
+      "check": "no storage fallback note when storage works",
+      "input": "open history",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "scenario": "feature-present",
+      "check": "computed layout of open panel",
+      "input": "open history",
+      "expected": {
+        "panelDisplay": "block",
+        "panelHasSize": true,
+        "panelInsideCalculator": true,
+        "panelOverlapsDisplay": false,
+        "panelBelowDisplay": true,
+        "calculatorInViewport": true,
+        "gridColumns": 4
+      },
+      "actual": {
+        "panelDisplay": "block",
+        "panelHasSize": true,
+        "panelInsideCalculator": true,
+        "panelOverlapsDisplay": false,
+        "panelBelowDisplay": true,
+        "calculatorInViewport": true,
+        "gridColumns": 4
+      },
+      "pass": true
+    },
+    {
+      "scenario": "feature-present",
+      "check": "history survives reload",
+      "input": "reload page",
+      "expected": [
+        "9×3 = 27",
+        "7+8 = 15"
+      ],
+      "actual": [
+        "27 = 27",
+        "9×3 = 27",
+        "7+8 = 15"
+      ],
+      "pass": false,
+      "error": "assertion failed"
+    },
+    {
+      "scenario": "feature-present",
+      "check": "clear opens confirmation dialog",
+      "input": "click #clearHistoryBtn",
+      "expected": "false",
+      "actual": "false",
+      "pass": true
+    },
+    {
+      "scenario": "feature-present",
+      "check": "clear empties panel, storage and disables button",
+      "input": "confirm clear",
+      "expected": {
+        "items": [],
+        "stored": null,
+        "clearDisabled": true,
+        "emptyVisible": true
+      },
+      "actual": {
+        "items": [],
+        "stored": null,
+        "clearDisabled": true,
+        "emptyVisible": true
+      },
+      "pass": true
+    },
+    {
+      "scenario": "feature-present",
+      "check": "no unexpected page/console errors",
+      "input": "whole scenario",
+      "expected": [],
+      "actual": [],
+      "pass": true
+    },
+    {
+      "scenario": "feature-absent:localStorage-getter-throws",
+      "check": "storage really is unavailable (stub active)",
+      "input": "init script",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "scenario": "feature-absent:localStorage-getter-throws",
+      "check": "calculator core still works",
+      "input": "click 1 2 × 3 =",
+      "expected": "36",
+      "actual": "36",
+      "pass": true
+    },
+    {
+      "scenario": "feature-absent:localStorage-getter-throws",
+      "check": "#expression still updates",
+      "input": "click 1 2 × 3 =",
+      "expected": "12×3 =",
+      "actual": "12×3 =",
+      "pass": true
+    },
+    {
+      "scenario": "feature-absent:localStorage-getter-throws",
+      "check": "session history still listed",
+      "input": "open history",
+      "expected": [
+        "12×3 = 36"
+      ],
+      "actual": [
+        "12×3 = 36"
+      ],
+      "pass": true
+    },
+    {
+      "scenario": "feature-absent:localStorage-getter-throws",
+      "check": "explicit fallback text is shown",
+      "input": "open history",
+      "expected": true,
+      "actual": false,
+      "pass": false,
+      "error": "assertion failed"
+    },
+    {
+      "scenario": "feature-absent:localStorage-getter-throws",
+      "check": "fallback text explains session-only history",
+      "input": "open history",
+      "expected": true,
+      "actual": false,
+      "pass": false,
+      "error": "assertion failed"
+    },
+    {
+      "scenario": "feature-absent:localStorage-getter-throws",
+      "check": "panel marks storage as unavailable",
+      "input": "open history",
+      "expected": "unavailable",
+      "actual": null,
+      "pass": false,
+      "error": "assertion failed"
+    },
+    {
+      "scenario": "feature-absent:localStorage-getter-throws",
+      "check": "computed layout of open panel",
+      "input": "open history",
+      "expected": {
+        "panelDisplay": "block",
+        "panelHasSize": true,
+        "panelInsideCalculator": true,
+        "panelOverlapsDisplay": false,
+        "panelBelowDisplay": true,
+        "calculatorInViewport": true,
+        "gridColumns": 4
+      },
+      "actual": {
+        "panelDisplay": "block",
+        "panelHasSize": true,
+        "panelInsideCalculator": true,
+        "panelOverlapsDisplay": false,
+        "panelBelowDisplay": true,
+        "calculatorInViewport": true,
+        "gridColumns": 4
+      },
+      "pass": true
+    },
+    {
+      "scenario": "feature-absent:localStorage-getter-throws",
+      "check": "confirm dialog does not promise permanent storage removal",
+      "input": "click #clearHistoryBtn",
+      "expected": false,
+      "actual": true,
+      "pass": false,
+      "error": "assertion failed"
+    },
+    {
+      "scenario": "feature-absent:localStorage-getter-throws",
+      "check": "session clear still works",
+      "input": "confirm clear",
+      "expected": {
+        "items": [],
+        "clearDisabled": true
+      },
+      "actual": {
+        "items": [],
+        "clearDisabled": true
+      },
+      "pass": true
+    },
+    {
+      "scenario": "feature-absent:localStorage-getter-throws",
+      "check": "nothing pretends to persist after reload",
+      "input": "reload page",
+      "expected": {
+        "items": [],
+        "noteVisible": true
+      },
+      "actual": {
+        "items": [],
+        "noteVisible": false
+      },
+      "pass": false,
+      "error": "assertion failed"
+    },
+    {
+      "scenario": "feature-absent:localStorage-getter-throws",
+      "check": "no unexpected page/console errors",
+      "input": "whole scenario",
+      "expected": [],
+      "actual": [],
+      "pass": true
+    },
+    {
+      "scenario": "feature-absent:storage-methods-throw",
+      "check": "storage really is unavailable (stub active)",
+      "input": "init script",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "scenario": "feature-absent:storage-methods-throw",
+      "check": "calculator core still works",
+      "input": "click 1 2 × 3 =",
+      "expected": "36",
+      "actual": "36",
+      "pass": true
+    },
+    {
+      "scenario": "feature-absent:storage-methods-throw",
+      "check": "#expression still updates",
+      "input": "click 1 2 × 3 =",
+      "expected": "12×3 =",
+      "actual": "12×3 =",
+      "pass": true
+    },
+    {
+      "scenario": "feature-absent:storage-methods-throw",
+      "check": "session history still listed",
+      "input": "open history",
+      "expected": [
+        "12×3 = 36"
+      ],
+      "actual": [
+        "12×3 = 36"
+      ],
+      "pass": true
+    },
+    {
+      "scenario": "feature-absent:storage-methods-throw",
+      "check": "explicit fallback text is shown",
+      "input": "open history",
+      "expected": true,
+      "actual": false,
+      "pass": false,
+      "error": "assertion failed"
+    },
+    {
+      "scenario": "feature-absent:storage-methods-throw",
+      "check": "fallback text explains session-only history",
+      "input": "open history",
+      "expected": true,
+      "actual": false,
+      "pass": false,
+      "error": "assertion failed"
+    },
+    {
+      "scenario": "feature-absent:storage-methods-throw",
+      "check": "panel marks storage as unavailable",
+      "input": "open history",
+      "expected": "unavailable",
+      "actual": null,
+      "pass": false,
+      "error": "assertion failed"
+    },
+    {
+      "scenario": "feature-absent:storage-methods-throw",
+      "check": "computed layout of open panel",
+      "input": "open history",
+      "expected": {
+        "panelDisplay": "block",
+        "panelHasSize": true,
+        "panelInsideCalculator": true,
+        "panelOverlapsDisplay": false,
+        "panelBelowDisplay": true,
+        "calculatorInViewport": true,
+        "gridColumns": 4
+      },
+      "actual": {
+        "panelDisplay": "block",
+        "panelHasSize": true,
+        "panelInsideCalculator": true,
+        "panelOverlapsDisplay": false,
+        "panelBelowDisplay": true,
+        "calculatorInViewport": true,
+        "gridColumns": 4
+      },
+      "pass": true
+    },
+    {
+      "scenario": "feature-absent:storage-methods-throw",
+      "check": "confirm dialog does not promise permanent storage removal",
+      "input": "click #clearHistoryBtn",
+      "expected": false,
+      "actual": true,
+      "pass": false,
+      "error": "assertion failed"
+    },
+    {
+      "scenario": "feature-absent:storage-methods-throw",
+      "check": "session clear still works",
+      "input": "confirm clear",
+      "expected": {
+        "items": [],
+        "clearDisabled": true
+      },
+      "actual": {
+        "items": [],
+        "clearDisabled": true
+      },
+      "pass": true
+    },
+    {
+      "scenario": "feature-absent:storage-methods-throw",
+      "check": "nothing pretends to persist after reload",
+      "input": "reload page",
+      "expected": {
+        "items": [],
+        "noteVisible": true
+      },
+      "actual": {
+        "items": [],
+        "noteVisible": false
+      },
+      "pass": false,
+      "error": "assertion failed"
+    },
+    {
+      "scenario": "feature-absent:storage-methods-throw",
+      "check": "no unexpected page/console errors",
+      "input": "whole scenario",
+      "expected": [],
+      "actual": [],
+      "pass": true
+    }
+  ]
+}

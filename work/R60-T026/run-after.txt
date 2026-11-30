@@ -1,0 +1,43 @@
+R60-T026 check — run label "after"
+server ready: http://127.0.0.1:46725/public/cute-calculator/index.html
+  PASS  [feature-present] anchors exist and #expression/#display visible
+  PASS  [feature-present] initial state: empty display, clear disabled
+  PASS  [feature-present] #expression previews typed input
+  PASS  [feature-present] #display shows result
+  PASS  [feature-present] #expression shows finished expression
+  PASS  [feature-present] keyboard input calculates
+  PASS  [feature-present] history persisted to localStorage
+  PASS  [feature-present] #historyPanel lists entries (newest first)
+  PASS  [feature-present] no storage fallback note when storage works
+  PASS  [feature-present] computed layout of open panel
+  PASS  [feature-present] history survives reload
+  PASS  [feature-present] clear opens confirmation dialog
+  PASS  [feature-present] clear empties panel, storage and disables button
+  PASS  [feature-present] no unexpected page/console errors
+  PASS  [feature-absent:localStorage-getter-throws] storage really is unavailable (stub active)
+  PASS  [feature-absent:localStorage-getter-throws] calculator core still works
+  PASS  [feature-absent:localStorage-getter-throws] #expression still updates
+  PASS  [feature-absent:localStorage-getter-throws] session history still listed
+  PASS  [feature-absent:localStorage-getter-throws] explicit fallback text is shown
+  PASS  [feature-absent:localStorage-getter-throws] fallback text explains session-only history
+  PASS  [feature-absent:localStorage-getter-throws] panel marks storage as unavailable
+  PASS  [feature-absent:localStorage-getter-throws] computed layout of open panel
+  PASS  [feature-absent:localStorage-getter-throws] confirm dialog does not promise permanent storage removal
+  PASS  [feature-absent:localStorage-getter-throws] session clear still works
+  PASS  [feature-absent:localStorage-getter-throws] nothing pretends to persist after reload
+  PASS  [feature-absent:localStorage-getter-throws] no unexpected page/console errors
+  PASS  [feature-absent:storage-methods-throw] storage really is unavailable (stub active)
+  PASS  [feature-absent:storage-methods-throw] calculator core still works
+  PASS  [feature-absent:storage-methods-throw] #expression still updates
+  PASS  [feature-absent:storage-methods-throw] session history still listed
+  PASS  [feature-absent:storage-methods-throw] explicit fallback text is shown
+  PASS  [feature-absent:storage-methods-throw] fallback text explains session-only history
+  PASS  [feature-absent:storage-methods-throw] panel marks storage as unavailable
+  PASS  [feature-absent:storage-methods-throw] computed layout of open panel
+  PASS  [feature-absent:storage-methods-throw] confirm dialog does not promise permanent storage removal
+  PASS  [feature-absent:storage-methods-throw] session clear still works
+  PASS  [feature-absent:storage-methods-throw] nothing pretends to persist after reload
+  PASS  [feature-absent:storage-methods-throw] no unexpected page/console errors
+
+38/38 checks passed → work/R60-T026/results-after.json
+EXIT=0
