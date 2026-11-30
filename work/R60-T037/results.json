@@ -1,0 +1,156 @@
+{
+  "task": "R60-T037",
+  "description": "Publish a tested walkthrough: public/Markdown_Editor",
+  "page": "public/Markdown_Editor/index.html",
+  "anchors": [
+    "#word-count",
+    "#char-count",
+    "#read-time",
+    "#theme-toggle"
+  ],
+  "toolVersions": {
+    "node": "v26.13.1",
+    "playwright": "1.65.1"
+  },
+  "timestamp": "2026-11-30T19:08:38.678Z",
+  "results": {
+    "passed": 12,
+    "failed": 0,
+    "checks": [
+      {
+        "name": "Baseline anchors & initial state",
+        "status": "PASS",
+        "expected": {
+          "words": "0",
+          "chars": "0",
+          "readTime": "1m",
+          "themeBtnText": "Light Mode",
+          "bodyTheme": null
+        },
+        "actual": {
+          "words": "0",
+          "chars": "0",
+          "readTime": "1m",
+          "themeBtnText": "☀️\n                Light Mode",
+          "bodyTheme": null
+        }
+      },
+      {
+        "name": "No page errors (baseline)",
+        "status": "PASS",
+        "expected": 0,
+        "actual": 0
+      },
+      {
+        "name": "Live preview & analytics update",
+        "status": "PASS",
+        "expected": {
+          "words": "7",
+          "chars": "41",
+          "readTime": "1m",
+          "h1Text": "Hello MarkCraft",
+          "strongText": "bold"
+        },
+        "actual": {
+          "words": "7",
+          "chars": "41",
+          "readTime": "1m",
+          "h1Text": "Hello MarkCraft",
+          "strongText": "bold"
+        }
+      },
+      {
+        "name": "Formatting toolbar bold action",
+        "status": "PASS",
+        "expected": {
+          "strongCount": 2
+        },
+        "actual": {
+          "strongCount": 2,
+          "afterBoldChars": "54"
+        }
+      },
+      {
+        "name": "No page errors (editing)",
+        "status": "PASS",
+        "expected": 0,
+        "actual": 0
+      },
+      {
+        "name": "Theme toggle dark -> light",
+        "status": "PASS",
+        "expected": {
+          "darkBg": "rgb(18, 19, 28)",
+          "lightBg": "rgb(248, 250, 252)",
+          "lightLabel": "Dark Mode",
+          "storedTheme": "light"
+        },
+        "actual": {
+          "darkBg": "rgb(18, 19, 28)",
+          "lightBg": "rgb(248, 250, 252)",
+          "lightLabel": "🌙\n                Dark Mode",
+          "storedTheme": "light"
+        }
+      },
+      {
+        "name": "Theme toggle light -> dark",
+        "status": "PASS",
+        "expected": {
+          "dataTheme": null,
+          "storedTheme": "dark"
+        },
+        "actual": {
+          "dataTheme": null,
+          "storedTheme": "dark"
+        }
+      },
+      {
+        "name": "No page errors (theme toggle)",
+        "status": "PASS",
+        "expected": 0,
+        "actual": 0
+      },
+      {
+        "name": "Stubbed clipboard copy",
+        "status": "PASS",
+        "expected": {
+          "copiedText": "Copy me!"
+        },
+        "actual": {
+          "copiedText": "Copy me!",
+          "toastText": "✅ Markdown copied to clipboard!"
+        }
+      },
+      {
+        "name": "No page errors (clipboard)",
+        "status": "PASS",
+        "expected": 0,
+        "actual": 0
+      },
+      {
+        "name": "Desktop split-pane layout (1280x800)",
+        "status": "PASS",
+        "expected": {
+          "flexDirection": "row"
+        },
+        "actual": {
+          "flexDirection": "row",
+          "editorX": 0,
+          "previewX": 643
+        }
+      },
+      {
+        "name": "Mobile stacked layout (375x812)",
+        "status": "PASS",
+        "expected": {
+          "flexDirection": "column"
+        },
+        "actual": {
+          "flexDirection": "column",
+          "editorY": 288.875,
+          "previewY": 553.4375
+        }
+      }
+    ]
+  }
+}
