@@ -618,25 +618,55 @@ trackingToggle.addEventListener('change', () => {
   }
 });
 
-if (instructionsNavItem) {
-  instructionsNavItem.addEventListener('click', (e) => {
-    // On desktop: toggle active dropdown
-    // On mobile: handled by accordion (clicks inside panel are fine)
-    if (window.innerWidth > 768) {
-      if (e.target.closest('#instructionsDropdown')) return;
-      instructionsNavItem.classList.toggle('active');
-    }
+// Keep each trigger's aria-expanded in sync with its dropdown's open state.
+function syncNavExpanded() {
+  document.querySelectorAll('.nav-item').forEach((item) => {
+    const trigger = item.querySelector('.nav-trigger');
+    if (!trigger) return;
+    const open =
+      item.classList.contains('active') ||
+      item.classList.contains('mobile-active');
+    trigger.setAttribute('aria-expanded', String(open));
   });
 }
 
-// Close instructions dropdown if clicked outside (desktop only)
+function closeDesktopDropdowns(except) {
+  document.querySelectorAll('.nav-item.active').forEach((item) => {
+    if (item !== except) item.classList.remove('active');
+  });
+  syncNavExpanded();
+}
+
+function toggleDesktopDropdown(item) {
+  closeDesktopDropdowns(item);
+  item.classList.toggle('active');
+  syncNavExpanded();
+}
+
+// Desktop: clicking a menu header toggles its dropdown (both menus).
+// Mobile: the accordion handler further below takes over.
+document.querySelectorAll('.nav-item').forEach((item) => {
+  item.addEventListener('click', (e) => {
+    if (window.innerWidth <= 768) return;
+    if (e.target.closest('.dropdown')) return;
+    toggleDesktopDropdown(item);
+  });
+});
+
+// Keyboard: Enter / Space on a focused menu header behaves like a click.
+document.querySelectorAll('.nav-trigger').forEach((trigger) => {
+  trigger.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    e.preventDefault();
+    e.stopPropagation();
+    trigger.click();
+  });
+});
+
+// Close desktop dropdowns if clicked outside
 window.addEventListener('click', (e) => {
-  if (
-    window.innerWidth > 768 &&
-    instructionsNavItem &&
-    !instructionsNavItem.contains(e.target)
-  ) {
-    instructionsNavItem.classList.remove('active');
+  if (window.innerWidth > 768 && !e.target.closest('.nav-item')) {
+    closeDesktopDropdowns();
   }
 });
 
@@ -662,6 +692,7 @@ function closeMobileMenu() {
   document.body.style.overflow = '';
 
   mobileNavItems.forEach((item) => item.classList.remove('mobile-active'));
+  syncNavExpanded();
 }
 
 if (mobileMenuBtn) {
@@ -694,10 +725,15 @@ window.addEventListener('keydown', (e) => {
   if (e.key.toLowerCase() === 'i') {
     if (instructionsNavItem) {
       instructionsNavItem.classList.toggle('active');
+      syncNavExpanded();
     }
   }
   if (e.key === 'Escape') {
+    // Return focus to the menu header if it was inside a dropdown being closed
+    const openItem = document.activeElement?.closest?.('.nav-item');
+    closeDesktopDropdowns();
     closeMobileMenu();
+    if (openItem) openItem.querySelector('.nav-trigger')?.focus();
   }
 });
 
@@ -744,5 +780,6 @@ mobileNavItems.forEach((item) => {
     });
 
     item.classList.toggle('mobile-active');
+    syncNavExpanded();
   });
 });

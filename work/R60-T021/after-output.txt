@@ -1,0 +1,18 @@
+desktop 1280x800
+  ✓ no positive tabindex on the page
+  ✓ Tab reaches "Camera & Tracking" header with visible focus
+  ✓ Tab reaches "Instructions" header next (closed dropdown content is skipped)
+  ✓ Enter opens the camera dropdown and sets aria-expanded
+  ✓ Tab reaches the tracking toggle; Space operates it
+  ✓ Escape closes the dropdown and returns focus to its header
+  ✓ Space opens Instructions; only one dropdown is open at a time
+  ✓ mouse hover still opens a dropdown (teaching behaviour kept)
+  ✓ desktop: no unexpected page errors
+mobile 375x812
+  ✓ Tab reaches the hamburger button with visible focus
+  ✓ Enter opens the mobile menu; headers are reachable and toggle the accordion
+  ✓ Escape closes the mobile menu
+  ✓ mobile: no unexpected page errors
+
+13 passed, 0 failed
+exit=0

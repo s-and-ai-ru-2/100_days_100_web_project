@@ -1,0 +1,66 @@
+{
+  "page": "/public/Planet_gesture_formation/index.html",
+  "passed": 6,
+  "failed": 7,
+  "results": [
+    {
+      "name": "no positive tabindex on the page",
+      "ok": true
+    },
+    {
+      "name": "Tab reaches \"Camera & Tracking\" header with visible focus",
+      "ok": false,
+      "error": "focused: {\"id\":\"trackingToggle\",\"cls\":\"\",\"text\":\"\",\"outlineStyle\":\"auto\",\"outlineWidth\":2,\"rendered\":true}"
+    },
+    {
+      "name": "Tab reaches \"Instructions\" header next (closed dropdown content is skipped)",
+      "ok": false,
+      "error": "focused: {\"id\":\"\",\"cls\":\"\",\"text\":\"AEVAI SYSTEMS / Saturn Physics\",\"outlineStyle\":\"none\",\"outlineWidth\":3,\"rendered\":true}"
+    },
+    {
+      "name": "Enter opens the camera dropdown and sets aria-expanded",
+      "ok": false,
+      "error": "page.getAttribute: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#cameraNavItem .nav-trigger')\u001b[22m\n"
+    },
+    {
+      "name": "Tab reaches the tracking toggle; Space operates it",
+      "ok": true
+    },
+    {
+      "name": "Escape closes the dropdown and returns focus to its header",
+      "ok": false,
+      "error": "page.evaluate: TypeError: Failed to execute 'getComputedStyle' on 'Window': parameter 1 is not of type 'Element'.\n    at eval (eval at evaluate (:311:30), <anonymous>:3:15)\n    at UtilityScript.evaluate (<anonymous>:313:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)"
+    },
+    {
+      "name": "Space opens Instructions; only one dropdown is open at a time",
+      "ok": false,
+      "error": "The input did not match the regular expression /Instructions/. Input:\n\n''\n"
+    },
+    {
+      "name": "mouse hover still opens a dropdown (teaching behaviour kept)",
+      "ok": false,
+      "error": "page.hover: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#instructionsNavItem .nav-trigger')\u001b[22m\n"
+    },
+    {
+      "name": "desktop: no unexpected page errors",
+      "ok": true
+    },
+    {
+      "name": "Tab reaches the hamburger button with visible focus",
+      "ok": true
+    },
+    {
+      "name": "Enter opens the mobile menu; headers are reachable and toggle the accordion",
+      "ok": false,
+      "error": "page.focus: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#cameraNavItem .nav-trigger')\u001b[22m\n"
+    },
+    {
+      "name": "Escape closes the mobile menu",
+      "ok": true
+    },
+    {
+      "name": "mobile: no unexpected page errors",
+      "ok": true
+    }
+  ]
+}

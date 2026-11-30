@@ -62,6 +62,19 @@ Then open your browser to the URL printed in the terminal (usually `http://local
 
 ---
 
+### ⌨️ Keyboard regression check (R60-T021)
+
+The menu headers ("Camera & Tracking", "Instructions") are reachable with <kbd>Tab</kbd>, open with <kbd>Enter</kbd>/<kbd>Space</kbd> and close with <kbd>Esc</kbd>. To run the automated check from the repository root:
+
+```bash
+npm i --no-save playwright && npx playwright install chromium
+node tests/course/r60-t021.mjs
+```
+
+The test starts its own local static server, stubs the webcam/MediaPipe scripts (no camera or network needed) and exits non-zero if any assertion fails.
+
+---
+
 ## 🔧 Troubleshooting
 
 * **Camera Permission Denied:** Ensure you grant camera permission in your browser settings. The tracking status indicator will display "Camera Off" if permission is missing.

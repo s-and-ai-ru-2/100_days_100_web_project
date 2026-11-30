@@ -1,0 +1,40 @@
+desktop 1280x800
+  ✓ no positive tabindex on the page
+  ✗ Tab reaches "Camera & Tracking" header with visible focus
+      focused: {"id":"trackingToggle","cls":"","text":"","outlineStyle":"auto","outlineWidth":2,"rendered":true}
+  ✗ Tab reaches "Instructions" header next (closed dropdown content is skipped)
+      focused: {"id":"","cls":"","text":"AEVAI SYSTEMS / Saturn Physics","outlineStyle":"none","outlineWidth":3,"rendered":true}
+  ✗ Enter opens the camera dropdown and sets aria-expanded
+      page.getAttribute: Timeout 5000ms exceeded.
+Call log:
+  - waiting for locator('#cameraNavItem .nav-trigger')
+
+  ✓ Tab reaches the tracking toggle; Space operates it
+  ✗ Escape closes the dropdown and returns focus to its header
+      page.evaluate: TypeError: Failed to execute 'getComputedStyle' on 'Window': parameter 1 is not of type 'Element'.
+    at eval (eval at evaluate (:311:30), <anonymous>:3:15)
+    at UtilityScript.evaluate (<anonymous>:313:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+  ✗ Space opens Instructions; only one dropdown is open at a time
+      The input did not match the regular expression /Instructions/. Input:
+
+''
+
+  ✗ mouse hover still opens a dropdown (teaching behaviour kept)
+      page.hover: Timeout 5000ms exceeded.
+Call log:
+  - waiting for locator('#instructionsNavItem .nav-trigger')
+
+  ✓ desktop: no unexpected page errors
+mobile 375x812
+  ✓ Tab reaches the hamburger button with visible focus
+  ✗ Enter opens the mobile menu; headers are reachable and toggle the accordion
+      page.focus: Timeout 5000ms exceeded.
+Call log:
+  - waiting for locator('#cameraNavItem .nav-trigger')
+
+  ✓ Escape closes the mobile menu
+  ✓ mobile: no unexpected page errors
+
+6 passed, 7 failed
+exit=1
