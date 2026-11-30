@@ -83,7 +83,7 @@ paint-clone/
 │
 ├── index.html      # UI layout and toolbar
 ├── style.css       # Styling and layout design
-├── script.js       # Canvas engine and tools logic
+├── Script.js       # Canvas engine and tools logic
 ├── image.png       # Favicon
 └── README.md
 ```
@@ -179,3 +179,58 @@ Feel free to modify, enhance, and use it for personal or portfolio development.
 If you like this project, consider giving it a ⭐ on GitHub.
 
 Happy Drawing! 🎨🚀
+
+
+---
+
+# Running and Verifying the Project
+
+## Run Locally
+
+Prerequisites: Node.js and npm.
+
+From the repository root, install dependencies:
+
+```bash
+npm install
+```
+
+Start the development server:
+
+```bash
+npm run dev
+```
+
+Open:
+
+```text
+http://localhost:3000/public/MS-Paint-Clone/
+```
+
+Keep the trailing slash in the URL so relative CSS and JavaScript paths resolve correctly. Stop the server with `Ctrl + C`.
+
+## Verified Interaction Walkthrough
+
+| User action | Expected result | Observed result |
+|---|---|---|
+| Select Brush and drag on canvas | A visible stroke appears; status shows Tool: Brush | Pass |
+| Select Eraser and drag over the stroke | The stroke is erased; status shows Tool: Eraser | Pass |
+| Select Fill and click a blank connected region | The region changes to the selected drawing color; status shows Tool: Fill | Pass |
+
+These interactions passed the manual baseline check and automated regression test.
+
+## Automated Browser Regression Test
+
+Run from the repository root:
+
+```bash
+node tests/course/r60-t047.mjs
+```
+
+The test starts a local static server and a fresh headless Chromium browser context. It checks page loading, layout dimensions, Brush, Eraser, Fill, and uncaught browser page errors.
+
+Screenshots and recorded results are saved under:
+
+```text
+work/R60-T047/
+```

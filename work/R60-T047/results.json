@@ -1,0 +1,133 @@
+{
+  "task": "R60-T047",
+  "page": "http://127.0.0.1:64204/public/MS-Paint-Clone/",
+  "date": "2026-11-30T10:51:10.179Z",
+  "versions": {
+    "node": "v26.13.1",
+    "playwright": "1.65.1",
+    "chromium": "159.0.8154.6"
+  },
+  "testInputs": {
+    "viewport": {
+      "width": 1280,
+      "height": 900
+    },
+    "brush": {
+      "selector": "#btn-brush",
+      "startCanvasOffset": {
+        "x": 80,
+        "y": 100
+      },
+      "endCanvasOffset": {
+        "x": 180,
+        "y": 100
+      },
+      "moveSteps": 10,
+      "sampledCanvasOffset": {
+        "x": 130,
+        "y": 100
+      }
+    },
+    "eraser": {
+      "selector": "#btn-eraser",
+      "startCanvasOffset": {
+        "x": 80,
+        "y": 100
+      },
+      "endCanvasOffset": {
+        "x": 180,
+        "y": 100
+      },
+      "moveSteps": 10
+    },
+    "fill": {
+      "selector": "#btn-fill",
+      "clickCanvasOffset": {
+        "x": 260,
+        "y": 220
+      },
+      "expectedFillPixelRGBA": [
+        26,
+        26,
+        46,
+        255
+      ]
+    },
+    "expectedBackgroundPixelRGBA": [
+      255,
+      255,
+      255,
+      255
+    ]
+  },
+  "layout": {
+    "wrapperDisplay": "flex",
+    "toolbarHeight": 58,
+    "statusBarHeight": 26,
+    "canvasWidth": 1200,
+    "canvasHeight": 700
+  },
+  "checks": [
+    {
+      "description": "Page entry point loads with HTTP 200",
+      "expected": "Pass",
+      "actual": "Pass"
+    },
+    {
+      "description": "Toolbar, status bar and canvas have measurable layout dimensions",
+      "expected": "Pass",
+      "actual": "Pass"
+    },
+    {
+      "description": "Brush draws a visible stroke on the canvas",
+      "expected": "Pass",
+      "actual": "Pass"
+    },
+    {
+      "description": "Eraser removes the brush stroke",
+      "expected": "Pass",
+      "actual": "Pass"
+    },
+    {
+      "description": "Fill changes the clicked connected canvas region to the drawing color",
+      "expected": "Pass",
+      "actual": "Pass"
+    },
+    {
+      "description": "No uncaught browser page errors",
+      "expected": "Pass",
+      "actual": "Pass"
+    }
+  ],
+  "pixelSamples": {
+    "background": [
+      255,
+      255,
+      255,
+      255
+    ],
+    "brush": [
+      26,
+      26,
+      46,
+      255
+    ],
+    "afterEraser": [
+      255,
+      255,
+      255,
+      255
+    ],
+    "afterFill": [
+      26,
+      26,
+      46,
+      255
+    ]
+  },
+  "browserPageErrors": [],
+  "screenshots": [
+    "evidence/paint-after-interactions.png",
+    "evidence/canvas-after-fill.png"
+  ]
+}
