@@ -1,0 +1,31 @@
+R60-T028 check — run label "after"
+test string: "><img src=x onerror="window.__r60Pwned=1"><script>window.__r60Pwned=2</script> & <b>bold</b>
+server ready: http://127.0.0.1:33271
+  PASS  [portfolio-trace] anchors present
+  PASS  [portfolio-trace] #projects-container holds the 6 static cards
+  PASS  [portfolio-trace] script.js inserts no HTML strings (static trace)
+  PASS  [portfolio-trace] contact inputs keep the string as their value
+  PASS  [portfolio-trace] typing creates no element and runs no handler
+  PASS  [portfolio-trace] no unexpected page/console errors or dialogs
+  PASS  [companion-fixture] companion page exists
+  PASS  [companion-fixture] fixture cards rendered
+  PASS  [companion-fixture] fixture markup shown literally
+  PASS  [companion-fixture] fixture created no element, ran no handler
+  PASS  [companion-fixture] no unexpected page/console errors or dialogs
+  PASS  [companion-input-1280] empty title is refused with a message
+  PASS  [companion-input-1280] new card shows the exact string as text
+  PASS  [companion-input-1280] status echoes as text
+  PASS  [companion-input-1280] no element injected, no handler executed
+  PASS  [companion-input-1280] form reset after adding
+  PASS  [companion-input-1280] long text wraps inside the card (layout)
+  PASS  [companion-input-1280] no unexpected page/console errors or dialogs
+  PASS  [companion-input-375] empty title is refused with a message
+  PASS  [companion-input-375] new card shows the exact string as text
+  PASS  [companion-input-375] status echoes as text
+  PASS  [companion-input-375] no element injected, no handler executed
+  PASS  [companion-input-375] form reset after adding
+  PASS  [companion-input-375] long text wraps inside the card (layout)
+  PASS  [companion-input-375] no unexpected page/console errors or dialogs
+
+25/25 checks passed → work/R60-T028/results-after.json
+EXIT=0

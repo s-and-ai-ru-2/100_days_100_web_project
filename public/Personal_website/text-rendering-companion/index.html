@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Cards from Text | Personal Website companion</title>
+    <link rel="stylesheet" href="../style.css?v=1.1">
+    <link rel="stylesheet" href="companion.css">
+</head>
+<body>
+    <a href="../index.html" class="project-back-button">← Back to Portfolio</a>
+
+    <main class="mainbox">
+        <section id="projects" class="projects">
+            <h2>Featured Projects (rendered from text)</h2>
+            <p class="companion-note">
+                This companion example builds the same project cards as the portfolio's
+                <code>#projects-container</code>, but from data. Titles and descriptions are
+                always shown as plain text, so characters such as <code>&lt;</code> and
+                <code>&amp;</code> appear exactly as typed and never become HTML.
+            </p>
+
+            <form class="contact-form companion-form" id="projectForm" novalidate>
+                <div class="form-group">
+                    <label for="projectTitle">Project title</label>
+                    <input type="text" id="projectTitle" name="projectTitle" maxlength="120" required>
+                </div>
+                <div class="form-group">
+                    <label for="projectDescription">Short description</label>
+                    <textarea id="projectDescription" name="projectDescription" rows="2" maxlength="300"></textarea>
+                </div>
+                <button type="submit" class="submit-btn">Add project card</button>
+                <p class="form-status" id="formStatus" role="status"></p>
+            </form>
+
+            <div class="projects-grid" id="projects-container" aria-live="polite"></div>
+        </section>
+    </main>
+
+    <script src="render-projects.js"></script>
+</body>
+</html>

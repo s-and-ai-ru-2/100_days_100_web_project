@@ -32,7 +32,12 @@ Personal_website/
 ├── index.html
 ├── style.css
 ├── script.js
-├── assets/
+├── team-1-640x640.jpg
+├── text-rendering-companion/
+│   ├── index.html
+│   ├── render-projects.js
+│   ├── companion.css
+│   └── README.md
 └── README.md
 ```
 
@@ -56,6 +61,14 @@ Run locally
 
 - Open `index.html` in your browser
 - OR use Live Server in Visual Studio Code
+
+---
+
+## 🧪 Text-rendering companion
+
+The project cards on this page are static HTML, and the contact form does not display what you type. [`text-rendering-companion/`](text-rendering-companion/README.md) shows how to build the same cards **from data** while keeping every title and description as plain text (`textContent`). Markup such as `<img onerror=…>` is shown literally and never runs.
+
+Check: `node tests/course/r60-t028.mjs`
 
 ---
 

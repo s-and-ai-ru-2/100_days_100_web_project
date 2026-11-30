@@ -1,0 +1,21 @@
+/* Small additions for the text-rendering companion; everything else reuses ../style.css */
+.companion-note {
+    max-width: 70ch;
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+}
+
+.companion-form {
+    margin-bottom: 2rem;
+}
+
+.form-status {
+    min-height: 1.4em;
+    margin-top: 0.75rem;
+}
+
+/* Long unbroken text (e.g. pasted markup) must wrap instead of overflowing the card. */
+.project-card h3,
+.project-card p {
+    overflow-wrap: anywhere;
+}

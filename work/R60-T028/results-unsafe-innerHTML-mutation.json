@@ -1,0 +1,372 @@
+{
+  "task": "R60-T028",
+  "pages": [
+    "/public/Personal_website/index.html",
+    "/public/Personal_website/text-rendering-companion/index.html"
+  ],
+  "testString": "\"><img src=x onerror=\"window.__r60Pwned=1\"><script>window.__r60Pwned=2</script> & <b>bold</b>",
+  "label": "unsafe-innerHTML-mutation",
+  "negativeControl": false,
+  "timestamp": "2026-11-30T11:10:48.933Z",
+  "toolVersions": {
+    "node": "v22.23.5",
+    "playwright": "1.63.0",
+    "chromium": "158.0.8127.36",
+    "python": "Python 3.13.18",
+    "os": "Linux 6.18.44-fc-v880 x64"
+  },
+  "totals": {
+    "checks": 25,
+    "passed": 16,
+    "failed": 9
+  },
+  "optionalRealDevice": "Not applicable: no permission or hardware feature involved.",
+  "results": [
+    {
+      "scenario": "portfolio-trace",
+      "check": "anchors present",
+      "input": "page load",
+      "expected": {
+        "about": 1,
+        "experience": 1,
+        "projects": 1,
+        "container": 1
+      },
+      "actual": {
+        "about": 1,
+        "experience": 1,
+        "projects": 1,
+        "container": 1
+      },
+      "pass": true
+    },
+    {
+      "scenario": "portfolio-trace",
+      "check": "#projects-container holds the 6 static cards",
+      "input": "page load",
+      "expected": 6,
+      "actual": 6,
+      "pass": true
+    },
+    {
+      "scenario": "portfolio-trace",
+      "check": "script.js inserts no HTML strings (static trace)",
+      "input": "scan script.js",
+      "expected": {
+        "innerHTML": false,
+        "outerHTML": false,
+        "insertAdjacentHTML": false,
+        "documentWrite": false
+      },
+      "actual": {
+        "innerHTML": false,
+        "outerHTML": false,
+        "insertAdjacentHTML": false,
+        "documentWrite": false
+      },
+      "pass": true
+    },
+    {
+      "scenario": "portfolio-trace",
+      "check": "contact inputs keep the string as their value",
+      "input": "type test string (not submitted)",
+      "expected": {
+        "name": "\"><img src=x onerror=\"window.__r60Pwned=1\"><script>window.__r60Pwned=2</script> & <b>bold</b>",
+        "message": "\"><img src=x onerror=\"window.__r60Pwned=1\"><script>window.__r60Pwned=2</script> & <b>bold</b>"
+      },
+      "actual": {
+        "name": "\"><img src=x onerror=\"window.__r60Pwned=1\"><script>window.__r60Pwned=2</script> & <b>bold</b>",
+        "message": "\"><img src=x onerror=\"window.__r60Pwned=1\"><script>window.__r60Pwned=2</script> & <b>bold</b>"
+      },
+      "pass": true
+    },
+    {
+      "scenario": "portfolio-trace",
+      "check": "typing creates no element and runs no handler",
+      "input": "type test string",
+      "expected": {
+        "img": 1,
+        "script": 1,
+        "b": 0,
+        "pwned": null,
+        "fixtureInjected": null
+      },
+      "actual": {
+        "img": 1,
+        "script": 1,
+        "b": 0,
+        "pwned": null,
+        "fixtureInjected": null
+      },
+      "pass": true
+    },
+    {
+      "scenario": "portfolio-trace",
+      "check": "no unexpected page/console errors or dialogs",
+      "input": "whole scenario",
+      "expected": [],
+      "actual": [],
+      "pass": true
+    },
+    {
+      "scenario": "companion-fixture",
+      "check": "companion page exists",
+      "input": "GET companion",
+      "expected": 200,
+      "actual": 200,
+      "pass": true
+    },
+    {
+      "scenario": "companion-fixture",
+      "check": "fixture cards rendered",
+      "input": "page load",
+      "expected": 2,
+      "actual": 2,
+      "pass": true
+    },
+    {
+      "scenario": "companion-fixture",
+      "check": "fixture markup shown literally",
+      "input": "fixture card 2",
+      "expected": {
+        "title": "Tags & <b>bold</b> claims",
+        "description": "Fixture text with markup: <img src=x onerror=\"window.__fixtureInjected=true\">"
+      },
+      "actual": {
+        "title": "Tags & bold claims",
+        "description": "Fixture text with markup: "
+      },
+      "pass": false,
+      "error": "assertion failed"
+    },
+    {
+      "scenario": "companion-fixture",
+      "check": "fixture created no element, ran no handler",
+      "input": "page load",
+      "expected": {
+        "img": 0,
+        "script": 0,
+        "b": 0,
+        "pwned": null,
+        "fixtureInjected": null
+      },
+      "actual": {
+        "img": 1,
+        "script": 0,
+        "b": 1,
+        "pwned": null,
+        "fixtureInjected": true
+      },
+      "pass": false,
+      "error": "assertion failed"
+    },
+    {
+      "scenario": "companion-fixture",
+      "check": "no unexpected page/console errors or dialogs",
+      "input": "whole scenario",
+      "expected": [],
+      "actual": [
+        "injected request: http://127.0.0.1:43825/public/Personal_website/text-rendering-companion/x",
+        "console.error: Failed to load resource: the server responded with a status of 404 (File not found)"
+      ],
+      "pass": false,
+      "error": "assertion failed"
+    },
+    {
+      "scenario": "companion-input-1280",
+      "check": "empty title is refused with a message",
+      "input": "submit empty",
+      "expected": {
+        "cards": 2,
+        "status": "Please enter a project title."
+      },
+      "actual": {
+        "cards": 2,
+        "status": "Please enter a project title."
+      },
+      "pass": true
+    },
+    {
+      "scenario": "companion-input-1280",
+      "check": "new card shows the exact string as text",
+      "input": "submit test string",
+      "expected": {
+        "title": "\"><img src=x onerror=\"window.__r60Pwned=1\"><script>window.__r60Pwned=2</script> & <b>bold</b>",
+        "description": "plain <i>description</i>"
+      },
+      "actual": {
+        "title": "\">window.__r60Pwned=2 & bold",
+        "description": "plain description"
+      },
+      "pass": false,
+      "error": "assertion failed"
+    },
+    {
+      "scenario": "companion-input-1280",
+      "check": "status echoes as text",
+      "input": "submit test string",
+      "expected": "Added: \"><img src=x onerror=\"window.__r60Pwned=1\"><script>window.__r60Pwned=2</script> & <b>bold</b>",
+      "actual": "Added: \"><img src=x onerror=\"window.__r60Pwned=1\"><script>window.__r60Pwned=2</script> & <b>bold</b>",
+      "pass": true
+    },
+    {
+      "scenario": "companion-input-1280",
+      "check": "no element injected, no handler executed",
+      "input": "after submit",
+      "expected": {
+        "img": 0,
+        "script": 0,
+        "b": 0,
+        "i": 0,
+        "pwned": null,
+        "fixtureInjected": null
+      },
+      "actual": {
+        "img": 2,
+        "script": 1,
+        "b": 2,
+        "pwned": 1,
+        "fixtureInjected": true,
+        "i": 1
+      },
+      "pass": false,
+      "error": "assertion failed"
+    },
+    {
+      "scenario": "companion-input-1280",
+      "check": "form reset after adding",
+      "input": "after submit",
+      "expected": "",
+      "actual": "",
+      "pass": true
+    },
+    {
+      "scenario": "companion-input-1280",
+      "check": "long text wraps inside the card (layout)",
+      "input": "after submit",
+      "expected": {
+        "cardInsideViewport": true,
+        "textOverflows": false,
+        "pageScrollsSideways": false
+      },
+      "actual": {
+        "cardInsideViewport": true,
+        "textOverflows": false,
+        "pageScrollsSideways": false
+      },
+      "pass": true
+    },
+    {
+      "scenario": "companion-input-1280",
+      "check": "no unexpected page/console errors or dialogs",
+      "input": "whole scenario",
+      "expected": [],
+      "actual": [
+        "injected request: http://127.0.0.1:43825/public/Personal_website/text-rendering-companion/x",
+        "console.error: Failed to load resource: the server responded with a status of 404 (File not found)",
+        "injected request: http://127.0.0.1:43825/public/Personal_website/text-rendering-companion/x",
+        "console.error: Failed to load resource: the server responded with a status of 404 (File not found)"
+      ],
+      "pass": false,
+      "error": "assertion failed"
+    },
+    {
+      "scenario": "companion-input-375",
+      "check": "empty title is refused with a message",
+      "input": "submit empty",
+      "expected": {
+        "cards": 2,
+        "status": "Please enter a project title."
+      },
+      "actual": {
+        "cards": 2,
+        "status": "Please enter a project title."
+      },
+      "pass": true
+    },
+    {
+      "scenario": "companion-input-375",
+      "check": "new card shows the exact string as text",
+      "input": "submit test string",
+      "expected": {
+        "title": "\"><img src=x onerror=\"window.__r60Pwned=1\"><script>window.__r60Pwned=2</script> & <b>bold</b>",
+        "description": "plain <i>description</i>"
+      },
+      "actual": {
+        "title": "\">window.__r60Pwned=2 & bold",
+        "description": "plain description"
+      },
+      "pass": false,
+      "error": "assertion failed"
+    },
+    {
+      "scenario": "companion-input-375",
+      "check": "status echoes as text",
+      "input": "submit test string",
+      "expected": "Added: \"><img src=x onerror=\"window.__r60Pwned=1\"><script>window.__r60Pwned=2</script> & <b>bold</b>",
+      "actual": "Added: \"><img src=x onerror=\"window.__r60Pwned=1\"><script>window.__r60Pwned=2</script> & <b>bold</b>",
+      "pass": true
+    },
+    {
+      "scenario": "companion-input-375",
+      "check": "no element injected, no handler executed",
+      "input": "after submit",
+      "expected": {
+        "img": 0,
+        "script": 0,
+        "b": 0,
+        "i": 0,
+        "pwned": null,
+        "fixtureInjected": null
+      },
+      "actual": {
+        "img": 2,
+        "script": 1,
+        "b": 2,
+        "pwned": 1,
+        "fixtureInjected": true,
+        "i": 1
+      },
+      "pass": false,
+      "error": "assertion failed"
+    },
+    {
+      "scenario": "companion-input-375",
+      "check": "form reset after adding",
+      "input": "after submit",
+      "expected": "",
+      "actual": "",
+      "pass": true
+    },
+    {
+      "scenario": "companion-input-375",
+      "check": "long text wraps inside the card (layout)",
+      "input": "after submit",
+      "expected": {
+        "cardInsideViewport": true,
+        "textOverflows": false,
+        "pageScrollsSideways": false
+      },
+      "actual": {
+        "cardInsideViewport": true,
+        "textOverflows": false,
+        "pageScrollsSideways": false
+      },
+      "pass": true
+    },
+    {
+      "scenario": "companion-input-375",
+      "check": "no unexpected page/console errors or dialogs",
+      "input": "whole scenario",
+      "expected": [],
+      "actual": [
+        "injected request: http://127.0.0.1:43825/public/Personal_website/text-rendering-companion/x",
+        "console.error: Failed to load resource: the server responded with a status of 404 (File not found)",
+        "injected request: http://127.0.0.1:43825/public/Personal_website/text-rendering-companion/x",
+        "console.error: Failed to load resource: the server responded with a status of 404 (File not found)"
+      ],
+      "pass": false,
+      "error": "assertion failed"
+    }
+  ]
+}

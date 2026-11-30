@@ -1,0 +1,31 @@
+R60-T028 check — run label "unsafe-innerHTML-mutation"
+test string: "><img src=x onerror="window.__r60Pwned=1"><script>window.__r60Pwned=2</script> & <b>bold</b>
+server ready: http://127.0.0.1:43825
+  PASS  [portfolio-trace] anchors present
+  PASS  [portfolio-trace] #projects-container holds the 6 static cards
+  PASS  [portfolio-trace] script.js inserts no HTML strings (static trace)
+  PASS  [portfolio-trace] contact inputs keep the string as their value
+  PASS  [portfolio-trace] typing creates no element and runs no handler
+  PASS  [portfolio-trace] no unexpected page/console errors or dialogs
+  PASS  [companion-fixture] companion page exists
+  PASS  [companion-fixture] fixture cards rendered
+  FAIL  [companion-fixture] fixture markup shown literally  expected={"title":"Tags & <b>bold</b> claims","description":"Fixture text with markup: <img src=x onerror=\"window.__fixtureInjected=true\">"} actual={"title":"Tags & bold claims","description":"Fixture text with markup: "} (assertion failed)
+  FAIL  [companion-fixture] fixture created no element, ran no handler  expected={"img":0,"script":0,"b":0,"pwned":null,"fixtureInjected":null} actual={"img":1,"script":0,"b":1,"pwned":null,"fixtureInjected":true} (assertion failed)
+  FAIL  [companion-fixture] no unexpected page/console errors or dialogs  expected=[] actual=["injected request: http://127.0.0.1:43825/public/Personal_website/text-rendering-companion/x","console.error: Failed to load resource: the server responded with a status of 404 (File not found)"] (assertion failed)
+  PASS  [companion-input-1280] empty title is refused with a message
+  FAIL  [companion-input-1280] new card shows the exact string as text  expected={"title":"\"><img src=x onerror=\"window.__r60Pwned=1\"><script>window.__r60Pwned=2</script> & <b>bold</b>","description":"plain <i>description</i>"} actual={"title":"\">window.__r60Pwned=2 & bold","description":"plain description"} (assertion failed)
+  PASS  [companion-input-1280] status echoes as text
+  FAIL  [companion-input-1280] no element injected, no handler executed  expected={"img":0,"script":0,"b":0,"i":0,"pwned":null,"fixtureInjected":null} actual={"img":2,"script":1,"b":2,"pwned":1,"fixtureInjected":true,"i":1} (assertion failed)
+  PASS  [companion-input-1280] form reset after adding
+  PASS  [companion-input-1280] long text wraps inside the card (layout)
+  FAIL  [companion-input-1280] no unexpected page/console errors or dialogs  expected=[] actual=["injected request: http://127.0.0.1:43825/public/Personal_website/text-rendering-companion/x","console.error: Failed to load resource: the server responded with a status of 404 (File not found)","injected request: http://127.0.0.1:43825/public/Personal_website/text-rendering-companion/x","console.error: Failed to load resource: the server responded with a status of 404 (File not found)"] (assertion failed)
+  PASS  [companion-input-375] empty title is refused with a message
+  FAIL  [companion-input-375] new card shows the exact string as text  expected={"title":"\"><img src=x onerror=\"window.__r60Pwned=1\"><script>window.__r60Pwned=2</script> & <b>bold</b>","description":"plain <i>description</i>"} actual={"title":"\">window.__r60Pwned=2 & bold","description":"plain description"} (assertion failed)
+  PASS  [companion-input-375] status echoes as text
+  FAIL  [companion-input-375] no element injected, no handler executed  expected={"img":0,"script":0,"b":0,"i":0,"pwned":null,"fixtureInjected":null} actual={"img":2,"script":1,"b":2,"pwned":1,"fixtureInjected":true,"i":1} (assertion failed)
+  PASS  [companion-input-375] form reset after adding
+  PASS  [companion-input-375] long text wraps inside the card (layout)
+  FAIL  [companion-input-375] no unexpected page/console errors or dialogs  expected=[] actual=["injected request: http://127.0.0.1:43825/public/Personal_website/text-rendering-companion/x","console.error: Failed to load resource: the server responded with a status of 404 (File not found)","injected request: http://127.0.0.1:43825/public/Personal_website/text-rendering-companion/x","console.error: Failed to load resource: the server responded with a status of 404 (File not found)"] (assertion failed)
+
+16/25 checks passed → work/R60-T028/results-unsafe-innerHTML-mutation.json
+EXIT=1

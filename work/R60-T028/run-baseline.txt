@@ -1,0 +1,22 @@
+R60-T028 check — run label "baseline"
+test string: "><img src=x onerror="window.__r60Pwned=1"><script>window.__r60Pwned=2</script> & <b>bold</b>
+server ready: http://127.0.0.1:46609
+  PASS  [portfolio-trace] anchors present
+  PASS  [portfolio-trace] #projects-container holds the 6 static cards
+  PASS  [portfolio-trace] script.js inserts no HTML strings (static trace)
+  PASS  [portfolio-trace] contact inputs keep the string as their value
+  PASS  [portfolio-trace] typing creates no element and runs no handler
+  PASS  [portfolio-trace] no unexpected page/console errors or dialogs
+  FAIL  [companion-fixture] companion page exists  expected=200 actual=404 (assertion failed)
+  FAIL  [companion-fixture] fixture cards rendered  expected=2 actual=0 (assertion failed)
+  FAIL  [companion-fixture] fixture markup shown literally  expected={"title":"Tags & <b>bold</b> claims","description":"Fixture text with markup: <img src=x onerror=\"window.__fixtureInjected=true\">"} actual=undefined (locator.textContent: Timeout 5000ms exceeded.
+Call log:
+[2m  - waiting for locator('#projects-container > .project-card').nth(1).locator('h3')[22m
+)
+  PASS  [companion-fixture] fixture created no element, ran no handler
+  FAIL  [companion-fixture] no unexpected page/console errors or dialogs  expected=[] actual=["console.error: Failed to load resource: the server responded with a status of 404 (File not found)"] (assertion failed)
+  FAIL  [companion-input-1280] scenario crashed: page.click: Timeout 5000ms exceeded.
+  FAIL  [companion-input-375] scenario crashed: page.click: Timeout 5000ms exceeded.
+
+7/13 checks passed → work/R60-T028/results-baseline.json
+EXIT=1
