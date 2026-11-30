@@ -47,3 +47,13 @@ npx http-server -p 8000
 ```
 
 Once running, navigate to `http://localhost:8000` in your web browser.
+
+---
+
+## 🧪 Automated Responsive Checks
+
+From the repository root, run the Playwright responsive regression suite (tests `360×800` and `1280×800` viewports, horizontal overflow, control clipping, and theme/file-input behavior):
+
+```bash
+node tests/course/r60-t032.mjs
+```
