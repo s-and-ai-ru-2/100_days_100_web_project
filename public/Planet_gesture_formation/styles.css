@@ -646,3 +646,58 @@ kbd {
     margin-left: 0;
   }
 }
+
+/* ============================================================
+   KEYBOARD ACCESS (R60-T021)
+   ============================================================ */
+
+/* A closed dropdown must not hold keyboard focus: hide it from the tab order. */
+.nav-item:not(.active):not(.mobile-active):not(:hover) .dropdown {
+  visibility: hidden !important;
+}
+
+/* Visible focus for menu headers and controls inside the dropdowns. */
+.nav-trigger:focus-visible,
+.nav-item .dropdown input:focus-visible,
+.mobile-menu-btn:focus-visible,
+.mobile-panel-close:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Inside the mobile panel the items clip overflow: draw the ring inside. */
+@media (max-width: 768px) {
+  .nav-trigger:focus-visible,
+  .mobile-menu-btn:focus-visible,
+  .mobile-panel-close:focus-visible {
+    outline-offset: -2px;
+  }
+}
+
+/* Desktop: the shared .dropdown rule above keeps panels collapsed
+   (max-height: 0) and in the flex row. Take them out of the row so the
+   header does not move, and let an open (hovered / clicked /
+   keyboard-toggled) panel drop down below its header. */
+@media (min-width: 769px) {
+  .nav-item .dropdown {
+    position: absolute !important;
+    top: 100%;
+    right: 0;
+    width: auto !important;
+    min-width: 220px !important;
+    padding: 0 16px !important;
+    border-top: none !important;
+    white-space: normal;
+  }
+
+  .nav-item:hover .dropdown,
+  .nav-item.active .dropdown {
+    max-height: 70vh;
+    overflow: auto;
+    padding: 14px 16px !important;
+    border-radius: 10px !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    background: rgba(8, 10, 18, 0.92) !important;
+  }
+}

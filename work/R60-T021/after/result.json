@@ -1,0 +1,59 @@
+{
+  "page": "/public/Planet_gesture_formation/index.html",
+  "passed": 13,
+  "failed": 0,
+  "results": [
+    {
+      "name": "no positive tabindex on the page",
+      "ok": true
+    },
+    {
+      "name": "Tab reaches \"Camera & Tracking\" header with visible focus",
+      "ok": true
+    },
+    {
+      "name": "Tab reaches \"Instructions\" header next (closed dropdown content is skipped)",
+      "ok": true
+    },
+    {
+      "name": "Enter opens the camera dropdown and sets aria-expanded",
+      "ok": true
+    },
+    {
+      "name": "Tab reaches the tracking toggle; Space operates it",
+      "ok": true
+    },
+    {
+      "name": "Escape closes the dropdown and returns focus to its header",
+      "ok": true
+    },
+    {
+      "name": "Space opens Instructions; only one dropdown is open at a time",
+      "ok": true
+    },
+    {
+      "name": "mouse hover still opens a dropdown (teaching behaviour kept)",
+      "ok": true
+    },
+    {
+      "name": "desktop: no unexpected page errors",
+      "ok": true
+    },
+    {
+      "name": "Tab reaches the hamburger button with visible focus",
+      "ok": true
+    },
+    {
+      "name": "Enter opens the mobile menu; headers are reachable and toggle the accordion",
+      "ok": true
+    },
+    {
+      "name": "Escape closes the mobile menu",
+      "ok": true
+    },
+    {
+      "name": "mobile: no unexpected page errors",
+      "ok": true
+    }
+  ]
+}

@@ -51,8 +51,15 @@
           </button>
 
           <div class="nav-item" id="cameraNavItem">
-            <span>Camera &amp; Tracking ▾</span>
-            <div class="dropdown">
+            <span
+              class="nav-trigger"
+              role="button"
+              tabindex="0"
+              aria-expanded="false"
+              aria-controls="cameraDropdown"
+              >Camera &amp; Tracking ▾</span
+            >
+            <div id="cameraDropdown" class="dropdown">
               <div class="preview">
                 <video
                   id="video"
@@ -73,7 +80,14 @@
           </div>
 
           <div id="instructionsNavItem" class="nav-item">
-            <span>Instructions ▾</span>
+            <span
+              class="nav-trigger"
+              role="button"
+              tabindex="0"
+              aria-expanded="false"
+              aria-controls="instructionsDropdown"
+              >Instructions ▾</span
+            >
             <div
               id="instructionsDropdown"
               class="dropdown instructions-dropdown"
