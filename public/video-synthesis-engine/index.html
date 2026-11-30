@@ -33,7 +33,7 @@
         </div>
       </div>
 
-      <div class="panel" style="flex: 1; min-width: 320px">
+      <div class="panel console-panel">
         <h3
           style="
             margin-top: 0;
@@ -46,7 +46,7 @@
         </h3>
 
         <div class="control-group">
-          <label>Timeline Interpolation Mode</label>
+          <label for="interpolationMode">Timeline Interpolation Mode</label>
           <select id="interpolationMode">
             <option value="lerp">Linear Interpolation (Lerp)</option>
             <option value="step">Procedural Step Function</option>
@@ -55,7 +55,7 @@
         </div>
 
         <div class="control-group">
-          <label>Motion Vector Frequency</label>
+          <label for="motionFrequency">Motion Vector Frequency</label>
           <input
             type="range"
             id="motionFrequency"
@@ -66,12 +66,12 @@
         </div>
 
         <div class="control-group">
-          <label>Render Noise Density</label>
+          <label for="noiseDensity">Render Noise Density</label>
           <input type="range" id="noiseDensity" min="0" max="100" value="20" />
         </div>
 
         <div class="control-group">
-          <label>Timeline Timeline Scrub</label>
+          <label for="timelineScrub">Timeline Scrub</label>
           <input type="range" id="timelineScrub" min="0" max="1000" value="0" />
         </div>
       </div>

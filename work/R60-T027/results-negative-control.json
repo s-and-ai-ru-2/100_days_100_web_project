@@ -1,0 +1,187 @@
+{
+  "task": "R60-T027",
+  "page": "/public/video-synthesis-engine/index.html",
+  "label": "negative-control",
+  "negativeControl": true,
+  "timestamp": "2026-11-30T11:06:14.263Z",
+  "toolVersions": {
+    "node": "v22.23.5",
+    "playwright": "1.63.0",
+    "chromium": "158.0.8127.36",
+    "python": "Python 3.13.18",
+    "os": "Linux 6.18.44-fc-v880 x64"
+  },
+  "totals": {
+    "checks": 14,
+    "passed": 13,
+    "failed": 1
+  },
+  "optionalRealDevice": "Not applicable: canvas rendering needs no permission or hardware.",
+  "results": [
+    {
+      "scenario": "walkthrough-1280",
+      "check": "step 1: entry page title",
+      "input": "open index.html",
+      "expected": "High-Throughput AI Video Frame-Synthesizer",
+      "actual": "High-Throughput AI Video Frame-Synthesizer",
+      "pass": true
+    },
+    {
+      "scenario": "walkthrough-1280",
+      "check": "step 1: anchors present",
+      "input": "page load",
+      "expected": {
+        "layout": 1,
+        "canvas": 1,
+        "latency": 1,
+        "frame": 1,
+        "canvasSize": "480x360"
+      },
+      "actual": {
+        "layout": 1,
+        "canvas": 1,
+        "latency": 1,
+        "frame": 1,
+        "canvasSize": "480x360"
+      },
+      "pass": true
+    },
+    {
+      "scenario": "walkthrough-1280",
+      "check": "step 2: frame counter advances on its own",
+      "input": "wait for ≥5 frames",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "scenario": "walkthrough-1280",
+      "check": "step 2: latency shows ms with 2 decimals",
+      "input": "read #metric-latency",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "scenario": "walkthrough-1280",
+      "check": "step 3: every control has a programmatic label",
+      "input": "label[for] → control",
+      "expected": {
+        "interpolationMode": "Timeline Interpolation Mode",
+        "motionFrequency": "Motion Vector Frequency",
+        "noiseDensity": "Render Noise Density",
+        "timelineScrub": "Timeline Scrub"
+      },
+      "actual": {
+        "interpolationMode": "Timeline Interpolation Mode",
+        "motionFrequency": "Motion Vector Frequency",
+        "noiseDensity": "Render Noise Density",
+        "timelineScrub": "Timeline Scrub"
+      },
+      "pass": true
+    },
+    {
+      "scenario": "walkthrough-1280",
+      "check": "step 3: scrubbing pauses the loop (frame frozen)",
+      "input": "scrub to 250, wait 400ms",
+      "expected": 16,
+      "actual": 15,
+      "pass": false,
+      "error": "assertion failed"
+    },
+    {
+      "scenario": "walkthrough-1280",
+      "check": "step 3: scrubber keeps the chosen value",
+      "input": "scrub to 250",
+      "expected": "250",
+      "actual": "250",
+      "pass": true
+    },
+    {
+      "scenario": "walkthrough-1280",
+      "check": "step 3: top-left pixel matches the formula (t=0.25, step, noise 0)",
+      "input": "getImageData(0,0)",
+      "expected": [
+        0,
+        35,
+        128,
+        255
+      ],
+      "actual": [
+        0,
+        35,
+        128,
+        255
+      ],
+      "pass": true
+    },
+    {
+      "scenario": "walkthrough-1280",
+      "check": "step 4: release resumes the loop",
+      "input": "dispatch change",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "scenario": "walkthrough-1280",
+      "check": "layout: canvas left, console right, same row",
+      "input": "1280px viewport",
+      "expected": {
+        "canvasW": 480,
+        "canvasH": 360,
+        "sideBySide": true,
+        "hScroll": false
+      },
+      "actual": {
+        "canvasW": 480,
+        "canvasH": 360,
+        "sideBySide": true,
+        "hScroll": false
+      },
+      "pass": true
+    },
+    {
+      "scenario": "walkthrough-1280",
+      "check": "no unexpected page/console errors",
+      "input": "whole scenario",
+      "expected": [],
+      "actual": [],
+      "pass": true
+    },
+    {
+      "scenario": "layout-375",
+      "check": "panels stack and nothing scrolls sideways",
+      "input": "375px viewport",
+      "expected": {
+        "stacked": true,
+        "hScroll": false,
+        "canvasFits": true,
+        "aspect": "1.33"
+      },
+      "actual": {
+        "stacked": true,
+        "hScroll": false,
+        "canvasFits": true,
+        "aspect": "1.33"
+      },
+      "pass": true
+    },
+    {
+      "scenario": "layout-375",
+      "check": "metrics still update",
+      "input": "wait for frames",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "scenario": "layout-375",
+      "check": "no unexpected page/console errors",
+      "input": "whole scenario",
+      "expected": [],
+      "actual": [],
+      "pass": true
+    }
+  ]
+}

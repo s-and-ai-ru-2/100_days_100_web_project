@@ -20,7 +20,7 @@ A browser-based procedural video frame synthesizer that generates animated pixel
 * 🎲 Configurable procedural noise density
 * ⏯️ Interactive timeline scrubbing
 * ⚡ High-performance rendering using `requestAnimationFrame`
-* 📱 Responsive browser-based interface
+* 📱 Responsive layout: the panels stack and the canvas scales down on narrow screens
 
 ---
 
@@ -38,23 +38,16 @@ The application features:
 
 ## 🚀 Getting Started
 
-### 1. Clone the repository
+From the repository root, start a local server and open the page:
 
 ```bash
-git clone https://github.com/100_days_100_web_project.git
+git clone https://github.com/s-and-ai-ru-2/100_days_100_web_project.git
+cd 100_days_100_web_project
+python3 -m http.server 8000
+# open http://localhost:8000/public/video-synthesis-engine/index.html
 ```
 
-### 2. Navigate to the project directory
-
-```bash
-cd video-synthesis-engine
-```
-
-### 3. Launch the application
-
-Open **index.html** in any modern web browser.
-
-No installation or external dependencies are required.
+No installation or external dependencies are needed to run the page. A step-by-step walkthrough with expected results is in [WALKTHROUGH.md](WALKTHROUGH.md). The browser check `node tests/course/r60-t027.mjs` executes that walkthrough.
 
 ---
 

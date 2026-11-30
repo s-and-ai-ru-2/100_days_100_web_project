@@ -1,0 +1,19 @@
+R60-T027 check — run label "negative-control" (NEGATIVE CONTROL)
+server ready: http://127.0.0.1:44027/public/video-synthesis-engine/index.html
+  PASS  [walkthrough-1280] step 1: entry page title
+  PASS  [walkthrough-1280] step 1: anchors present
+  PASS  [walkthrough-1280] step 2: frame counter advances on its own
+  PASS  [walkthrough-1280] step 2: latency shows ms with 2 decimals
+  PASS  [walkthrough-1280] step 3: every control has a programmatic label
+  FAIL  [walkthrough-1280] step 3: scrubbing pauses the loop (frame frozen)  expected=16 actual=15 (assertion failed)
+  PASS  [walkthrough-1280] step 3: scrubber keeps the chosen value
+  PASS  [walkthrough-1280] step 3: top-left pixel matches the formula (t=0.25, step, noise 0)
+  PASS  [walkthrough-1280] step 4: release resumes the loop
+  PASS  [walkthrough-1280] layout: canvas left, console right, same row
+  PASS  [walkthrough-1280] no unexpected page/console errors
+  PASS  [layout-375] panels stack and nothing scrolls sideways
+  PASS  [layout-375] metrics still update
+  PASS  [layout-375] no unexpected page/console errors
+
+13/14 checks passed → work/R60-T027/results-negative-control.json
+EXIT=1
