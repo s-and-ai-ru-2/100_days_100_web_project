@@ -1,0 +1,41 @@
+R60-T030 check — run label "negative-control" (NEGATIVE CONTROL)
+server ready: http://127.0.0.1:37221/public/Tic%20Tac%20Toe%20game/index.html
+  PASS  [main-1280] menu is shown first, Start is clickable
+  PASS  [main-1280] menu content
+  PASS  [main-1280] Start shows the game screen, Back is clickable
+  PASS  [main-1280] fresh board, your turn, scores 0-0
+  PASS  [main-1280] X placed, bot thinking
+  FAIL  [main-1280] bot answers in the centre, turn returns  expected={"cells":["X","","","","X","","","",""],"turn":"Your Turn","scores":["0","0"]} actual={"cells":["X","","","","O","","","",""],"turn":"Your Turn","scores":["0","0"]} (assertion failed)
+  PASS  [main-1280] layout: 3x3 board of equal square cells inside the viewport
+  PASS  [main-1280] Back returns to the menu
+  PASS  [main-1280] Start again gives a clean board
+  PASS  [main-1280] no unexpected page/console errors
+  PASS  [main-375] menu is shown first, Start is clickable
+  PASS  [main-375] menu content
+  PASS  [main-375] Start shows the game screen, Back is clickable
+  PASS  [main-375] fresh board, your turn, scores 0-0
+  PASS  [main-375] X placed, bot thinking
+  FAIL  [main-375] bot answers in the centre, turn returns  expected={"cells":["X","","","","X","","","",""],"turn":"Your Turn","scores":["0","0"]} actual={"cells":["X","","","","O","","","",""],"turn":"Your Turn","scores":["0","0"]} (assertion failed)
+  PASS  [main-375] layout: 3x3 board of equal square cells inside the viewport
+  PASS  [main-375] Back returns to the menu
+  PASS  [main-375] Start again gives a clean board
+  PASS  [main-375] no unexpected page/console errors
+  PASS  [stale-bot-move-back] Back + Start while bot thinks: new board stays empty, your turn
+  PASS  [stale-bot-move-back] normal play still works afterwards
+  PASS  [stale-bot-move-back] no unexpected page/console errors
+  PASS  [stale-bot-move-reset] Reset while bot thinks: new board stays empty, your turn
+  PASS  [stale-bot-move-reset] normal play still works afterwards
+  PASS  [stale-bot-move-reset] no unexpected page/console errors
+  PASS  [fixture-unbound-back-button] mutation was applied to the served copy
+  PASS  [fixture-unbound-back-button] Back assertion FAILS on the mutation (detected)
+  PASS  [fixture-unbound-back-button] no page errors from the mutation itself
+  PASS  [fixture-screen-pointer-events-removed] mutation was applied to the served copy
+  PASS  [fixture-screen-pointer-events-removed] menu assertion FAILS on the mutation (detected)
+  PASS  [fixture-screen-pointer-events-removed] user click on Start does nothing (game never starts)
+  PASS  [fixture-screen-pointer-events-removed] no page errors from the mutation itself
+  PASS  [app-on-disk] script.js still binds the Back button
+  PASS  [app-on-disk] style.css .screen.active still has pointer-events: all
+  PASS  [app-on-disk] no fixture marker in the app files
+
+34/36 checks passed → work/R60-T030/results-negative-control.json
+EXIT=1

@@ -1,0 +1,868 @@
+{
+  "task": "R60-T030",
+  "page": "/public/Tic%20Tac%20Toe%20game/index.html",
+  "label": "negative-control",
+  "negativeControl": true,
+  "timestamp": "2026-11-30T11:16:43.523Z",
+  "toolVersions": {
+    "node": "v22.23.5",
+    "playwright": "1.63.0",
+    "chromium": "158.0.8127.36",
+    "python": "Python 3.13.18",
+    "os": "Linux 6.18.44-fc-v880 x64"
+  },
+  "totals": {
+    "checks": 36,
+    "passed": 34,
+    "failed": 2
+  },
+  "mutations": {
+    "unbound-back-button": {
+      "file": "script.js",
+      "from": "DOM.buttons.back.addEventListener('click', backToMenu);",
+      "to": "/* R60-T030 fixture: Back button listener removed */"
+    },
+    "screen-pointer-events-removed": {
+      "file": "style.css",
+      "from": "    pointer-events: all;\n",
+      "to": "    /* R60-T030 fixture: pointer-events: all removed */\n"
+    }
+  },
+  "optionalRealDevice": "Not applicable: no permission or hardware feature involved.",
+  "results": [
+    {
+      "scenario": "main-1280",
+      "check": "menu is shown first, Start is clickable",
+      "input": "page load",
+      "expected": {
+        "menu": {
+          "active": true,
+          "opacity": "1",
+          "pointerEvents": "all"
+        },
+        "game": {
+          "active": false,
+          "opacity": "0",
+          "pointerEvents": "none"
+        },
+        "startClickable": true,
+        "backClickable": false
+      },
+      "actual": {
+        "menu": {
+          "active": true,
+          "opacity": "1",
+          "pointerEvents": "all"
+        },
+        "game": {
+          "active": false,
+          "opacity": "0",
+          "pointerEvents": "none"
+        },
+        "startClickable": true,
+        "backClickable": false
+      },
+      "pass": true
+    },
+    {
+      "scenario": "main-1280",
+      "check": "menu content",
+      "input": "page load",
+      "expected": {
+        "title": "TIC TAC TOE",
+        "start": "🤖 Challenge AI"
+      },
+      "actual": {
+        "title": "TIC TAC TOE",
+        "start": "🤖 Challenge AI"
+      },
+      "pass": true
+    },
+    {
+      "scenario": "main-1280",
+      "check": "Start shows the game screen, Back is clickable",
+      "input": "click #btnStart",
+      "expected": {
+        "menu": {
+          "active": false,
+          "opacity": "0",
+          "pointerEvents": "none"
+        },
+        "game": {
+          "active": true,
+          "opacity": "1",
+          "pointerEvents": "all"
+        },
+        "startClickable": false,
+        "backClickable": true
+      },
+      "actual": {
+        "menu": {
+          "active": false,
+          "opacity": "0",
+          "pointerEvents": "none"
+        },
+        "game": {
+          "active": true,
+          "opacity": "1",
+          "pointerEvents": "all"
+        },
+        "startClickable": false,
+        "backClickable": true
+      },
+      "pass": true
+    },
+    {
+      "scenario": "main-1280",
+      "check": "fresh board, your turn, scores 0-0",
+      "input": "click #btnStart",
+      "expected": {
+        "cells": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "turn": "Your Turn",
+        "scores": [
+          "0",
+          "0"
+        ]
+      },
+      "actual": {
+        "cells": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "turn": "Your Turn",
+        "scores": [
+          "0",
+          "0"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "scenario": "main-1280",
+      "check": "X placed, bot thinking",
+      "input": "click cell 0",
+      "expected": {
+        "cell0": "X",
+        "turn": "Bot is thinking..."
+      },
+      "actual": {
+        "cell0": "X",
+        "turn": "Bot is thinking..."
+      },
+      "pass": true
+    },
+    {
+      "scenario": "main-1280",
+      "check": "bot answers in the centre, turn returns",
+      "input": "wait for bot",
+      "expected": {
+        "cells": [
+          "X",
+          "",
+          "",
+          "",
+          "X",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "turn": "Your Turn",
+        "scores": [
+          "0",
+          "0"
+        ]
+      },
+      "actual": {
+        "cells": [
+          "X",
+          "",
+          "",
+          "",
+          "O",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "turn": "Your Turn",
+        "scores": [
+          "0",
+          "0"
+        ]
+      },
+      "pass": false,
+      "error": "assertion failed"
+    },
+    {
+      "scenario": "main-1280",
+      "check": "layout: 3x3 board of equal square cells inside the viewport",
+      "input": "1280px",
+      "expected": {
+        "columns": 3,
+        "cells": 9,
+        "square": true,
+        "equal": true,
+        "fits": true,
+        "sideScroll": false
+      },
+      "actual": {
+        "columns": 3,
+        "cells": 9,
+        "square": true,
+        "equal": true,
+        "fits": true,
+        "sideScroll": false
+      },
+      "pass": true
+    },
+    {
+      "scenario": "main-1280",
+      "check": "Back returns to the menu",
+      "input": "click #btnBack",
+      "expected": {
+        "menu": {
+          "active": true,
+          "opacity": "1",
+          "pointerEvents": "all"
+        },
+        "game": {
+          "active": false,
+          "opacity": "0",
+          "pointerEvents": "none"
+        },
+        "startClickable": true,
+        "backClickable": false
+      },
+      "actual": {
+        "menu": {
+          "active": true,
+          "opacity": "1",
+          "pointerEvents": "all"
+        },
+        "game": {
+          "active": false,
+          "opacity": "0",
+          "pointerEvents": "none"
+        },
+        "startClickable": true,
+        "backClickable": false
+      },
+      "pass": true
+    },
+    {
+      "scenario": "main-1280",
+      "check": "Start again gives a clean board",
+      "input": "click #btnStart again",
+      "expected": {
+        "cells": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "turn": "Your Turn",
+        "scores": [
+          "0",
+          "0"
+        ]
+      },
+      "actual": {
+        "cells": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "turn": "Your Turn",
+        "scores": [
+          "0",
+          "0"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "scenario": "main-1280",
+      "check": "no unexpected page/console errors",
+      "input": "whole scenario",
+      "expected": [],
+      "actual": [],
+      "pass": true
+    },
+    {
+      "scenario": "main-375",
+      "check": "menu is shown first, Start is clickable",
+      "input": "page load",
+      "expected": {
+        "menu": {
+          "active": true,
+          "opacity": "1",
+          "pointerEvents": "all"
+        },
+        "game": {
+          "active": false,
+          "opacity": "0",
+          "pointerEvents": "none"
+        },
+        "startClickable": true,
+        "backClickable": false
+      },
+      "actual": {
+        "menu": {
+          "active": true,
+          "opacity": "1",
+          "pointerEvents": "all"
+        },
+        "game": {
+          "active": false,
+          "opacity": "0",
+          "pointerEvents": "none"
+        },
+        "startClickable": true,
+        "backClickable": false
+      },
+      "pass": true
+    },
+    {
+      "scenario": "main-375",
+      "check": "menu content",
+      "input": "page load",
+      "expected": {
+        "title": "TIC TAC TOE",
+        "start": "🤖 Challenge AI"
+      },
+      "actual": {
+        "title": "TIC TAC TOE",
+        "start": "🤖 Challenge AI"
+      },
+      "pass": true
+    },
+    {
+      "scenario": "main-375",
+      "check": "Start shows the game screen, Back is clickable",
+      "input": "click #btnStart",
+      "expected": {
+        "menu": {
+          "active": false,
+          "opacity": "0",
+          "pointerEvents": "none"
+        },
+        "game": {
+          "active": true,
+          "opacity": "1",
+          "pointerEvents": "all"
+        },
+        "startClickable": false,
+        "backClickable": true
+      },
+      "actual": {
+        "menu": {
+          "active": false,
+          "opacity": "0",
+          "pointerEvents": "none"
+        },
+        "game": {
+          "active": true,
+          "opacity": "1",
+          "pointerEvents": "all"
+        },
+        "startClickable": false,
+        "backClickable": true
+      },
+      "pass": true
+    },
+    {
+      "scenario": "main-375",
+      "check": "fresh board, your turn, scores 0-0",
+      "input": "click #btnStart",
+      "expected": {
+        "cells": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "turn": "Your Turn",
+        "scores": [
+          "0",
+          "0"
+        ]
+      },
+      "actual": {
+        "cells": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "turn": "Your Turn",
+        "scores": [
+          "0",
+          "0"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "scenario": "main-375",
+      "check": "X placed, bot thinking",
+      "input": "click cell 0",
+      "expected": {
+        "cell0": "X",
+        "turn": "Bot is thinking..."
+      },
+      "actual": {
+        "cell0": "X",
+        "turn": "Bot is thinking..."
+      },
+      "pass": true
+    },
+    {
+      "scenario": "main-375",
+      "check": "bot answers in the centre, turn returns",
+      "input": "wait for bot",
+      "expected": {
+        "cells": [
+          "X",
+          "",
+          "",
+          "",
+          "X",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "turn": "Your Turn",
+        "scores": [
+          "0",
+          "0"
+        ]
+      },
+      "actual": {
+        "cells": [
+          "X",
+          "",
+          "",
+          "",
+          "O",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "turn": "Your Turn",
+        "scores": [
+          "0",
+          "0"
+        ]
+      },
+      "pass": false,
+      "error": "assertion failed"
+    },
+    {
+      "scenario": "main-375",
+      "check": "layout: 3x3 board of equal square cells inside the viewport",
+      "input": "375px",
+      "expected": {
+        "columns": 3,
+        "cells": 9,
+        "square": true,
+        "equal": true,
+        "fits": true,
+        "sideScroll": false
+      },
+      "actual": {
+        "columns": 3,
+        "cells": 9,
+        "square": true,
+        "equal": true,
+        "fits": true,
+        "sideScroll": false
+      },
+      "pass": true
+    },
+    {
+      "scenario": "main-375",
+      "check": "Back returns to the menu",
+      "input": "click #btnBack",
+      "expected": {
+        "menu": {
+          "active": true,
+          "opacity": "1",
+          "pointerEvents": "all"
+        },
+        "game": {
+          "active": false,
+          "opacity": "0",
+          "pointerEvents": "none"
+        },
+        "startClickable": true,
+        "backClickable": false
+      },
+      "actual": {
+        "menu": {
+          "active": true,
+          "opacity": "1",
+          "pointerEvents": "all"
+        },
+        "game": {
+          "active": false,
+          "opacity": "0",
+          "pointerEvents": "none"
+        },
+        "startClickable": true,
+        "backClickable": false
+      },
+      "pass": true
+    },
+    {
+      "scenario": "main-375",
+      "check": "Start again gives a clean board",
+      "input": "click #btnStart again",
+      "expected": {
+        "cells": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "turn": "Your Turn",
+        "scores": [
+          "0",
+          "0"
+        ]
+      },
+      "actual": {
+        "cells": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "turn": "Your Turn",
+        "scores": [
+          "0",
+          "0"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "scenario": "main-375",
+      "check": "no unexpected page/console errors",
+      "input": "whole scenario",
+      "expected": [],
+      "actual": [],
+      "pass": true
+    },
+    {
+      "scenario": "stale-bot-move-back",
+      "check": "Back + Start while bot thinks: new board stays empty, your turn",
+      "input": "cell 0, Back, Start, wait 1.5s",
+      "expected": {
+        "cells": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "turn": "Your Turn",
+        "scores": [
+          "0",
+          "0"
+        ]
+      },
+      "actual": {
+        "cells": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "turn": "Your Turn",
+        "scores": [
+          "0",
+          "0"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "scenario": "stale-bot-move-back",
+      "check": "normal play still works afterwards",
+      "input": "cell 0, wait for bot",
+      "expected": {
+        "cells": [
+          "X",
+          "",
+          "",
+          "",
+          "O",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "turn": "Your Turn"
+      },
+      "actual": {
+        "cells": [
+          "X",
+          "",
+          "",
+          "",
+          "O",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "turn": "Your Turn"
+      },
+      "pass": true
+    },
+    {
+      "scenario": "stale-bot-move-back",
+      "check": "no unexpected page/console errors",
+      "input": "whole scenario",
+      "expected": [],
+      "actual": [],
+      "pass": true
+    },
+    {
+      "scenario": "stale-bot-move-reset",
+      "check": "Reset while bot thinks: new board stays empty, your turn",
+      "input": "cell 0, Reset, wait 1.5s",
+      "expected": {
+        "cells": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "turn": "Your Turn",
+        "scores": [
+          "0",
+          "0"
+        ]
+      },
+      "actual": {
+        "cells": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "turn": "Your Turn",
+        "scores": [
+          "0",
+          "0"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "scenario": "stale-bot-move-reset",
+      "check": "normal play still works afterwards",
+      "input": "cell 0, wait for bot",
+      "expected": {
+        "cells": [
+          "X",
+          "",
+          "",
+          "",
+          "O",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "turn": "Your Turn"
+      },
+      "actual": {
+        "cells": [
+          "X",
+          "",
+          "",
+          "",
+          "O",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "turn": "Your Turn"
+      },
+      "pass": true
+    },
+    {
+      "scenario": "stale-bot-move-reset",
+      "check": "no unexpected page/console errors",
+      "input": "whole scenario",
+      "expected": [],
+      "actual": [],
+      "pass": true
+    },
+    {
+      "scenario": "fixture-unbound-back-button",
+      "check": "mutation was applied to the served copy",
+      "input": "route script.js",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "scenario": "fixture-unbound-back-button",
+      "check": "Back assertion FAILS on the mutation (detected)",
+      "input": "click #btnStart, #btnBack",
+      "expected": {
+        "detected": true,
+        "reason": "menu not shown after Back; game screen still active"
+      },
+      "actual": {
+        "detected": true,
+        "reason": "menu not shown after Back; game screen still active"
+      },
+      "pass": true
+    },
+    {
+      "scenario": "fixture-unbound-back-button",
+      "check": "no page errors from the mutation itself",
+      "input": "whole scenario",
+      "expected": [],
+      "actual": [],
+      "pass": true
+    },
+    {
+      "scenario": "fixture-screen-pointer-events-removed",
+      "check": "mutation was applied to the served copy",
+      "input": "route style.css",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "scenario": "fixture-screen-pointer-events-removed",
+      "check": "menu assertion FAILS on the mutation (detected)",
+      "input": "page load",
+      "expected": {
+        "detected": true,
+        "reason": "active menu ignores the pointer, so Start cannot be clicked"
+      },
+      "actual": {
+        "detected": true,
+        "reason": "active menu ignores the pointer, so Start cannot be clicked"
+      },
+      "pass": true
+    },
+    {
+      "scenario": "fixture-screen-pointer-events-removed",
+      "check": "user click on Start does nothing (game never starts)",
+      "input": "try click #btnStart",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "scenario": "fixture-screen-pointer-events-removed",
+      "check": "no page errors from the mutation itself",
+      "input": "whole scenario",
+      "expected": [],
+      "actual": [],
+      "pass": true
+    },
+    {
+      "scenario": "app-on-disk",
+      "check": "script.js still binds the Back button",
+      "input": "read script.js",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "scenario": "app-on-disk",
+      "check": "style.css .screen.active still has pointer-events: all",
+      "input": "read style.css",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "scenario": "app-on-disk",
+      "check": "no fixture marker in the app files",
+      "input": "grep R60-T030",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    }
+  ]
+}

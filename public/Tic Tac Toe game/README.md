@@ -6,7 +6,7 @@ Tic Tac Toe is a classic two-player strategy game built using modern web technol
 
 ## ✨ Features
 
-- ❌ Two-player gameplay
+- ❌ Play as X against an unbeatable Minimax bot (O)
 - ⭕ Interactive 3×3 game board
 - 🏆 Automatic winner detection
 - 🤝 Draw detection
@@ -95,3 +95,9 @@ Contributions are welcome.
 ## 📄 License
 
 This project is part of the **100 Days 100 Web Projects** repository and is intended for educational purposes.
+
+---
+
+## 🧪 Behaviour check
+
+From the repository root: `node tests/course/r60-t030.mjs`. It records the main flow (menu → Challenge AI → game → Back), the bot's reply, and the board layout at 1280px and 375px. It also includes a regression for pressing Back/Reset while the bot is thinking. Two deliberately broken copies of the page are served **only to the test browser** (Back listener removed; `pointer-events: all` removed from `.screen.active`), and the check proves that its assertions catch both.

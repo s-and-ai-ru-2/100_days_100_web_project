@@ -36,6 +36,15 @@ let state = {
     scores: { X: 0, O: 0 }
 };
 
+// Pending bot move (setTimeout id). Cleared whenever the board is reset or the
+// player leaves, so an old move can never land on a new board.
+let botTimer = null;
+
+function cancelBotMove() {
+    clearTimeout(botTimer);
+    botTimer = null;
+}
+
 // ==========================================
 // EVENT LISTENERS
 // ==========================================
@@ -68,11 +77,13 @@ function switchScreen(screenName) {
 }
 
 function backToMenu() {
+    cancelBotMove();
     state.isGameActive = false;
     switchScreen('menu');
 }
 
 function resetBoard() {
+    cancelBotMove();
     state.board = Array(9).fill('');
     state.currentPlayer = 'X';
     state.isGameActive = true;
@@ -112,7 +123,7 @@ function placeMark(index, player) {
         
         // Trigger bot if it's O's turn
         if (state.currentPlayer === 'O' && state.isGameActive) {
-            setTimeout(makeBotMove, 600); // 600ms delay for realism
+            botTimer = setTimeout(makeBotMove, 600); // 600ms delay for realism
         }
     }
 }
@@ -176,6 +187,10 @@ function updateScores() {
 // UNBEATABLE AI (MINIMAX)
 // ==========================================
 function makeBotMove() {
+    botTimer = null;
+    // Only move if this game is still running and it really is the bot's turn.
+    if (!state.isGameActive || state.currentPlayer !== 'O') return;
+
     let bestScore = -Infinity;
     let move;
 
