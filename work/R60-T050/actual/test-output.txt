@@ -1,0 +1,5 @@
+PASS: Original Discord page: button changes from white to light blue on hover (rgb(255, 255, 255) -> rgb(96, 165, 250))
+PASS: Mutation detected: broken fixture remained white on hover (rgb(255, 255, 255)) and failed the blue-hover assertion
+PASS: No unexpected browser page errors
+
+R60-T050: ALL CHECKS PASSED (original passes; deliberate mutation detected)

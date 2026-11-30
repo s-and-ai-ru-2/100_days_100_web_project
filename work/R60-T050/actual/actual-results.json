@@ -1,0 +1,41 @@
+{
+  "task": "R60-T050",
+  "page": "public/Discord project/index.html",
+  "baseline": {
+    "element": "Hero Download for Windows button",
+    "normal_background": "rgb(255, 255, 255)",
+    "hover_background": "rgb(96, 165, 250)",
+    "observation": "Button changes from white to light blue on hover."
+  },
+  "inputs": {
+    "interaction": "Pointer hover",
+    "expected_normal": "rgb(255, 255, 255)",
+    "expected_hover": "rgb(96, 165, 250)",
+    "mutation": "Temporarily disable the hover styling in a test fixture",
+    "unexpected_page_errors": 0
+  },
+  "checks": [
+    {
+      "check": "Original page normal state",
+      "expected": "White background",
+      "actual": "rgb(255, 255, 255) \u2014 PASS"
+    },
+    {
+      "check": "Original page hover state",
+      "expected": "Light blue background",
+      "actual": "rgb(96, 165, 250) \u2014 PASS"
+    },
+    {
+      "check": "Deliberately broken fixture",
+      "expected": "Hover assertion must fail because blue styling is missing",
+      "actual": "Fixture remained white; intended assertion failure detected \u2014 PASS"
+    },
+    {
+      "check": "Unexpected browser errors",
+      "expected": "Zero page errors",
+      "actual": "Zero page errors \u2014 PASS"
+    }
+  ],
+  "overall_result": "PASS",
+  "mutation_detected": true
+}
