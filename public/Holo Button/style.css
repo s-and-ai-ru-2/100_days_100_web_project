@@ -245,6 +245,7 @@ body[data-theme='amber'] {
     inset 0 0 32px var(--accent-soft);
 }
 
+.project-back-button:focus-visible,
 .holo-button:focus-visible,
 .theme-option:focus-visible,
 .utility-button:focus-visible {
@@ -442,5 +443,32 @@ body[data-theme='amber'] {
     min-height: 38px;
     padding: 9px 14px;
     font-size: 0.86rem;
+  }
+}
+
+/* Respect the user's "reduce motion" setting: keep every control and message,
+   but stop the looping background, the spinning ring and movement on hover. */
+@media (prefers-reduced-motion: reduce) {
+  .animated-image-bg,
+  .button-ring,
+  .holo-button.is-active .button-ring {
+    animation: none;
+  }
+
+  .button-ring,
+  .utility-button,
+  .project-back-button,
+  .toast {
+    transition: none;
+  }
+
+  .holo-button:hover .button-ring,
+  .holo-button:focus-visible .button-ring,
+  .utility-button:hover {
+    transform: none;
+  }
+
+  .toast {
+    translate: 0 0;
   }
 }

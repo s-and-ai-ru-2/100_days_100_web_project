@@ -18,12 +18,31 @@ const messages = {
   demo: 'Demo action complete: notification, loading state, and callback fired.',
 };
 
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+let splineRequested = false;
+let splineFailed = false;
+
 async function loadSplineScene() {
+  // The Spline scene is continuous 3D motion. Skip it when the user asks for
+  // reduced motion; the button and all controls work without it.
+  if (reducedMotion.matches) {
+    canvas.hidden = true;
+    return;
+  }
+  if (splineRequested) {
+    // Already loaded (or failed) earlier: just show it again if it worked.
+    canvas.hidden = splineFailed;
+    return;
+  }
+  splineRequested = true;
+  canvas.hidden = false;
+
   try {
     const { Application } = await import('https://esm.sh/@splinetool/runtime');
     const app = new Application(canvas);
     await app.load(`https://prod.spline.design/${fileName}/scene.splinecode`);
   } catch (error) {
+    splineFailed = true;
     canvas.hidden = true;
     console.warn(
       'Spline scene could not be loaded. The button UI is still available.',
@@ -166,3 +185,12 @@ themeButtons.forEach((button) => {
 });
 
 loadSplineScene();
+
+// Follow the setting if it changes while the page is open.
+reducedMotion.addEventListener('change', () => {
+  if (reducedMotion.matches) {
+    canvas.hidden = true;
+  } else {
+    loadSplineScene();
+  }
+});

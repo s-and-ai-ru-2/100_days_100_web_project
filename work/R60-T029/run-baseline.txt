@@ -1,0 +1,65 @@
+R60-T029 check — run label "baseline"
+server ready: http://127.0.0.1:36249/public/Holo%20Button/index.html
+  PASS  [no-preference-1280] anchors present with expected content
+  PASS  [no-preference-1280] no-preference: decorative animations run
+  PASS  [no-preference-1280] no-preference: 3D scene loader runs (stubbed)
+  FAIL  [no-preference-1280] focus 1: back link is visibly focused  expected={"focused":true,"focusVisible":true,"outlineVisible":true,"notCovered":true,"inViewport":true} actual={"focused":true,"focusVisible":true,"outlineVisible":false,"notCovered":true,"inViewport":true} (assertion failed)
+  PASS  [no-preference-1280] focus 2: hologram button is visibly focused
+  PASS  [no-preference-1280] focus 3: cyan theme is visibly focused
+  PASS  [no-preference-1280] focus 4: violet theme is visibly focused
+  PASS  [no-preference-1280] focus 5: amber theme is visibly focused
+  PASS  [no-preference-1280] focus 6: demo action is visibly focused
+  PASS  [no-preference-1280] focus 7: navigation demo is visibly focused
+  PASS  [no-preference-1280] keyboard: violet theme applies with status + toast
+  PASS  [no-preference-1280] keyboard: activation shows loading state
+  PASS  [no-preference-1280] keyboard: activation completes (status, event, tone stub)
+  PASS  [no-preference-1280] layout: title, status and button inside the viewport width
+  PASS  [no-preference-1280] no unexpected page/console errors
+  PASS  [no-preference-375] anchors present with expected content
+  PASS  [no-preference-375] no-preference: decorative animations run
+  PASS  [no-preference-375] no-preference: 3D scene loader runs (stubbed)
+  FAIL  [no-preference-375] focus 1: back link is visibly focused  expected={"focused":true,"focusVisible":true,"outlineVisible":true,"notCovered":true,"inViewport":true} actual={"focused":true,"focusVisible":true,"outlineVisible":false,"notCovered":true,"inViewport":true} (assertion failed)
+  PASS  [no-preference-375] focus 2: hologram button is visibly focused
+  PASS  [no-preference-375] focus 3: cyan theme is visibly focused
+  PASS  [no-preference-375] focus 4: violet theme is visibly focused
+  PASS  [no-preference-375] focus 5: amber theme is visibly focused
+  PASS  [no-preference-375] focus 6: demo action is visibly focused
+  PASS  [no-preference-375] focus 7: navigation demo is visibly focused
+  PASS  [no-preference-375] keyboard: violet theme applies with status + toast
+  PASS  [no-preference-375] keyboard: activation shows loading state
+  PASS  [no-preference-375] keyboard: activation completes (status, event, tone stub)
+  PASS  [no-preference-375] layout: title, status and button inside the viewport width
+  PASS  [no-preference-375] no unexpected page/console errors
+  PASS  [reduce-1280] anchors present with expected content
+  FAIL  [reduce-1280] reduce: no looping CSS animation runs  expected={"backgroundAnimation":"none","ringAnimation":"none","infiniteAnimationsRunning":0} actual={"backgroundAnimation":"moveBackground","ringAnimation":"spin","infiniteAnimationsRunning":2} (assertion failed)
+  FAIL  [reduce-1280] reduce: animated 3D scene is not loaded  expected={"moduleRequests":0,"sceneCreated":0,"canvasHidden":true} actual={"moduleRequests":1,"sceneCreated":1,"canvasHidden":true} (assertion failed)
+  FAIL  [reduce-1280] focus 1: back link is visibly focused  expected={"focused":true,"focusVisible":true,"outlineVisible":true,"notCovered":true,"inViewport":true} actual={"focused":true,"focusVisible":true,"outlineVisible":false,"notCovered":true,"inViewport":true} (assertion failed)
+  PASS  [reduce-1280] focus 2: hologram button is visibly focused
+  PASS  [reduce-1280] focus 3: cyan theme is visibly focused
+  PASS  [reduce-1280] focus 4: violet theme is visibly focused
+  PASS  [reduce-1280] focus 5: amber theme is visibly focused
+  PASS  [reduce-1280] focus 6: demo action is visibly focused
+  PASS  [reduce-1280] focus 7: navigation demo is visibly focused
+  PASS  [reduce-1280] keyboard: violet theme applies with status + toast
+  PASS  [reduce-1280] keyboard: activation shows loading state
+  PASS  [reduce-1280] keyboard: activation completes (status, event, tone stub)
+  PASS  [reduce-1280] layout: title, status and button inside the viewport width
+  PASS  [reduce-1280] no unexpected page/console errors
+  PASS  [reduce-375] anchors present with expected content
+  FAIL  [reduce-375] reduce: no looping CSS animation runs  expected={"backgroundAnimation":"none","ringAnimation":"none","infiniteAnimationsRunning":0} actual={"backgroundAnimation":"moveBackground","ringAnimation":"spin","infiniteAnimationsRunning":2} (assertion failed)
+  FAIL  [reduce-375] reduce: animated 3D scene is not loaded  expected={"moduleRequests":0,"sceneCreated":0,"canvasHidden":true} actual={"moduleRequests":1,"sceneCreated":1,"canvasHidden":true} (assertion failed)
+  FAIL  [reduce-375] focus 1: back link is visibly focused  expected={"focused":true,"focusVisible":true,"outlineVisible":true,"notCovered":true,"inViewport":true} actual={"focused":true,"focusVisible":true,"outlineVisible":false,"notCovered":true,"inViewport":true} (assertion failed)
+  PASS  [reduce-375] focus 2: hologram button is visibly focused
+  PASS  [reduce-375] focus 3: cyan theme is visibly focused
+  PASS  [reduce-375] focus 4: violet theme is visibly focused
+  PASS  [reduce-375] focus 5: amber theme is visibly focused
+  PASS  [reduce-375] focus 6: demo action is visibly focused
+  PASS  [reduce-375] focus 7: navigation demo is visibly focused
+  PASS  [reduce-375] keyboard: violet theme applies with status + toast
+  PASS  [reduce-375] keyboard: activation shows loading state
+  PASS  [reduce-375] keyboard: activation completes (status, event, tone stub)
+  PASS  [reduce-375] layout: title, status and button inside the viewport width
+  PASS  [reduce-375] no unexpected page/console errors
+
+52/60 checks passed → work/R60-T029/results-baseline.json
+EXIT=1

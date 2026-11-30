@@ -16,6 +16,8 @@ The project turns a visual animation demo into a practical UI component. The but
 - Navigation demo action that shows feedback without leaving the page
 - Custom `hologram:activated` event for reusable integrations
 - Responsive layout for desktop and mobile screens
+- Respects **reduced motion**: with `prefers-reduced-motion: reduce` the looping background, spinning ring, hover movement and the animated 3D (Spline) scene are switched off, while every message and control still works
+- Visible keyboard focus ring on every control, including the back link (`:focus-visible`, 3px solid outline)
 
 ## Use Cases
 
@@ -66,3 +68,7 @@ Change the action name with the `data-action` attribute:
 ## Notes
 
 The Spline scene is loaded from `https://prod.spline.design`, so the 3D background requires an internet connection. The button UI, themes, and interaction states still render without the 3D scene.
+
+## Accessibility check
+
+From the repository root: `node tests/course/r60-t029.mjs`. It tests reduced motion on and off at 1280px and 375px, the keyboard focus indicator on every control, and keyboard activation. The 3D scene and the Web Audio tone are stubbed, so no network or speakers are needed.

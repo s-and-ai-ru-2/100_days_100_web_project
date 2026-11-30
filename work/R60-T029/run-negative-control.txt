@@ -1,0 +1,65 @@
+R60-T029 check — run label "negative-control" (NEGATIVE CONTROL)
+server ready: http://127.0.0.1:44239/public/Holo%20Button/index.html
+  PASS  [no-preference-1280] anchors present with expected content
+  PASS  [no-preference-1280] no-preference: decorative animations run
+  PASS  [no-preference-1280] no-preference: 3D scene loader runs (stubbed)
+  PASS  [no-preference-1280] focus 1: back link is visibly focused
+  PASS  [no-preference-1280] focus 2: hologram button is visibly focused
+  PASS  [no-preference-1280] focus 3: cyan theme is visibly focused
+  PASS  [no-preference-1280] focus 4: violet theme is visibly focused
+  PASS  [no-preference-1280] focus 5: amber theme is visibly focused
+  PASS  [no-preference-1280] focus 6: demo action is visibly focused
+  PASS  [no-preference-1280] focus 7: navigation demo is visibly focused
+  PASS  [no-preference-1280] keyboard: violet theme applies with status + toast
+  PASS  [no-preference-1280] keyboard: activation shows loading state
+  FAIL  [no-preference-1280] keyboard: activation completes (status, event, tone stub)  expected={"status":"wrong","subtext":"active","events":[{"action":"activate-assistant","theme":"violet"}],"tones":1} actual={"status":"AI assistant activated. This button can now trigger app logic.","subtext":"active","events":[{"action":"activate-assistant","theme":"violet"}],"tones":1} (assertion failed)
+  PASS  [no-preference-1280] layout: title, status and button inside the viewport width
+  PASS  [no-preference-1280] no unexpected page/console errors
+  PASS  [no-preference-375] anchors present with expected content
+  PASS  [no-preference-375] no-preference: decorative animations run
+  PASS  [no-preference-375] no-preference: 3D scene loader runs (stubbed)
+  PASS  [no-preference-375] focus 1: back link is visibly focused
+  PASS  [no-preference-375] focus 2: hologram button is visibly focused
+  PASS  [no-preference-375] focus 3: cyan theme is visibly focused
+  PASS  [no-preference-375] focus 4: violet theme is visibly focused
+  PASS  [no-preference-375] focus 5: amber theme is visibly focused
+  PASS  [no-preference-375] focus 6: demo action is visibly focused
+  PASS  [no-preference-375] focus 7: navigation demo is visibly focused
+  PASS  [no-preference-375] keyboard: violet theme applies with status + toast
+  PASS  [no-preference-375] keyboard: activation shows loading state
+  FAIL  [no-preference-375] keyboard: activation completes (status, event, tone stub)  expected={"status":"wrong","subtext":"active","events":[{"action":"activate-assistant","theme":"violet"}],"tones":1} actual={"status":"AI assistant activated. This button can now trigger app logic.","subtext":"active","events":[{"action":"activate-assistant","theme":"violet"}],"tones":1} (assertion failed)
+  PASS  [no-preference-375] layout: title, status and button inside the viewport width
+  PASS  [no-preference-375] no unexpected page/console errors
+  PASS  [reduce-1280] anchors present with expected content
+  PASS  [reduce-1280] reduce: no looping CSS animation runs
+  PASS  [reduce-1280] reduce: animated 3D scene is not loaded
+  PASS  [reduce-1280] focus 1: back link is visibly focused
+  PASS  [reduce-1280] focus 2: hologram button is visibly focused
+  PASS  [reduce-1280] focus 3: cyan theme is visibly focused
+  PASS  [reduce-1280] focus 4: violet theme is visibly focused
+  PASS  [reduce-1280] focus 5: amber theme is visibly focused
+  PASS  [reduce-1280] focus 6: demo action is visibly focused
+  PASS  [reduce-1280] focus 7: navigation demo is visibly focused
+  PASS  [reduce-1280] keyboard: violet theme applies with status + toast
+  PASS  [reduce-1280] keyboard: activation shows loading state
+  FAIL  [reduce-1280] keyboard: activation completes (status, event, tone stub)  expected={"status":"wrong","subtext":"active","events":[{"action":"activate-assistant","theme":"violet"}],"tones":1} actual={"status":"AI assistant activated. This button can now trigger app logic.","subtext":"active","events":[{"action":"activate-assistant","theme":"violet"}],"tones":1} (assertion failed)
+  PASS  [reduce-1280] layout: title, status and button inside the viewport width
+  PASS  [reduce-1280] no unexpected page/console errors
+  PASS  [reduce-375] anchors present with expected content
+  PASS  [reduce-375] reduce: no looping CSS animation runs
+  PASS  [reduce-375] reduce: animated 3D scene is not loaded
+  PASS  [reduce-375] focus 1: back link is visibly focused
+  PASS  [reduce-375] focus 2: hologram button is visibly focused
+  PASS  [reduce-375] focus 3: cyan theme is visibly focused
+  PASS  [reduce-375] focus 4: violet theme is visibly focused
+  PASS  [reduce-375] focus 5: amber theme is visibly focused
+  PASS  [reduce-375] focus 6: demo action is visibly focused
+  PASS  [reduce-375] focus 7: navigation demo is visibly focused
+  PASS  [reduce-375] keyboard: violet theme applies with status + toast
+  PASS  [reduce-375] keyboard: activation shows loading state
+  FAIL  [reduce-375] keyboard: activation completes (status, event, tone stub)  expected={"status":"wrong","subtext":"active","events":[{"action":"activate-assistant","theme":"violet"}],"tones":1} actual={"status":"AI assistant activated. This button can now trigger app logic.","subtext":"active","events":[{"action":"activate-assistant","theme":"violet"}],"tones":1} (assertion failed)
+  PASS  [reduce-375] layout: title, status and button inside the viewport width
+  PASS  [reduce-375] no unexpected page/console errors
+
+56/60 checks passed → work/R60-T029/results-negative-control.json
+EXIT=1
