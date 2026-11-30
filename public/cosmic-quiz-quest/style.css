@@ -1232,3 +1232,39 @@ body {
         padding: 1rem 1.25rem;
     }
 }
+
+/* ==========================================
+   ACCESSIBILITY: VISIBLE KEYBOARD FOCUS
+   ========================================== */
+
+:where(button, a, input, select, textarea, [tabindex]):focus-visible {
+    outline: 3px solid var(--accent-cyan) !important;
+    outline-offset: 4px;
+    box-shadow: 0 0 0 5px rgba(0, 242, 254, 0.2);
+}
+
+/* ==========================================
+   ACCESSIBILITY: REDUCED MOTION
+   ========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+
+    .control-btn:hover,
+    .category-card:hover,
+    .diff-btn:hover,
+    .btn-primary:hover,
+    .btn-primary:active,
+    .btn-secondary:hover,
+    .option-card:hover,
+    .option-card:active,
+    .breakdown-header-btn:hover {
+        transform: none !important;
+    }
+}

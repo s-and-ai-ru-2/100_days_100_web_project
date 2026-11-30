@@ -1,0 +1,6 @@
+Node.js: v26.13.1
+npm: 11.20.0
+Playwright: 1.65.1
+Browser: Chromium (Playwright)
+Desktop viewport: 1280x900
+Mobile viewport: 390x844

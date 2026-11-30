@@ -1,0 +1,66 @@
+{
+  "task": "R60-T049",
+  "page": "public/cosmic-quiz-quest/",
+  "baseline": {
+    "reduced_motion": "Starfield continued moving when reduced motion was enabled.",
+    "css": "No explicit prefers-reduced-motion or :focus-visible rules were present.",
+    "keyboard_focus": "Controls were keyboard reachable; no explicit custom focus indicator rule was present."
+  },
+  "inputs": {
+    "viewports": [
+      {
+        "name": "Desktop",
+        "width": 1280,
+        "height": 900
+      },
+      {
+        "name": "Mobile",
+        "width": 390,
+        "height": 844
+      }
+    ],
+    "motion_preferences": [
+      "reduce",
+      "no-preference"
+    ],
+    "keyboard_controls": [
+      "sound-toggle-btn",
+      "category-card",
+      "diff-btn",
+      "start-quest-btn"
+    ]
+  },
+  "checks": [
+    {
+      "check": "Reduced motion stops starfield animation",
+      "expected": "No continuous animation frames while reduce is enabled",
+      "actual": "PASS on Desktop and Mobile"
+    },
+    {
+      "check": "Normal motion resumes",
+      "expected": "Starfield animation runs with no-preference",
+      "actual": "PASS on Desktop and Mobile"
+    },
+    {
+      "check": "Keyboard focus visibility",
+      "expected": "Visible 3px solid focus outline on tested controls",
+      "actual": "PASS on Desktop and Mobile"
+    },
+    {
+      "check": "Setup and best score",
+      "expected": "Setup remains usable and best score is displayed",
+      "actual": "PASS on Desktop and Mobile"
+    },
+    {
+      "check": "Category, difficulty and sound controls",
+      "expected": "Selections and sound toggle update correctly",
+      "actual": "PASS on Desktop and Mobile"
+    },
+    {
+      "check": "Browser runtime errors",
+      "expected": "No uncaught page errors",
+      "actual": "PASS on Desktop and Mobile"
+    }
+  ],
+  "overall_result": "PASS"
+}

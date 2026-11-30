@@ -473,12 +473,30 @@ class Starfield {
         this.animationId = null;
         this.maxStars = 100;
 
+        this.motionPreference = window.matchMedia(
+            '(prefers-reduced-motion: reduce)'
+        );
+
         this.resize = this.resize.bind(this);
         this.animate = this.animate.bind(this);
+        this.handleMotionPreferenceChange =
+            this.handleMotionPreferenceChange.bind(this);
     }
 
     init() {
         window.addEventListener('resize', this.resize);
+
+        if (this.motionPreference.addEventListener) {
+            this.motionPreference.addEventListener(
+                'change',
+                this.handleMotionPreferenceChange
+            );
+        } else {
+            this.motionPreference.addListener(
+                this.handleMotionPreferenceChange
+            );
+        }
+
         this.resize();
 
         for (let i = 0; i < this.maxStars; i++) {
@@ -492,41 +510,48 @@ class Starfield {
             });
         }
 
-        this.animate();
+        if (this.motionPreference.matches) {
+            this.drawFrame(false);
+        } else {
+            this.animate();
+        }
     }
 
     resize() {
         this.canvas.width = window.innerWidth;
         this.canvas.height = window.innerHeight;
+
+        if (this.motionPreference.matches && this.stars.length > 0) {
+            this.drawFrame(false);
+        }
     }
 
-    animate() {
+    drawFrame(updateStars = true) {
         this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
 
-        // Subtle ambient space glow
         this.ctx.fillStyle = '#060412';
         this.ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
 
         this.stars.forEach(star => {
-            // Update opacity (sparkle effect)
-            star.opacity += star.fadeDirection;
-            if (star.opacity >= 1 || star.opacity <= 0.15) {
-                star.fadeDirection = -star.fadeDirection;
+            if (updateStars) {
+                star.opacity += star.fadeDirection;
+
+                if (star.opacity >= 1 || star.opacity <= 0.15) {
+                    star.fadeDirection = -star.fadeDirection;
+                }
+
+                star.y -= star.speedY;
+
+                if (star.y < 0) {
+                    star.y = this.canvas.height;
+                    star.x = Math.random() * this.canvas.width;
+                }
             }
 
-            // Slow upward drift
-            star.y -= star.speedY;
-            if (star.y < 0) {
-                star.y = this.canvas.height;
-                star.x = Math.random() * this.canvas.width;
-            }
-
-            // Draw
             this.ctx.beginPath();
             this.ctx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
             this.ctx.fillStyle = `rgba(243, 241, 250, ${star.opacity})`;
 
-            // Add slight blue/purple glow to larger stars
             if (star.radius > 1.2) {
                 this.ctx.shadowBlur = 8;
                 this.ctx.shadowColor = 'rgba(138, 43, 226, 0.4)';
@@ -536,12 +561,33 @@ class Starfield {
 
             this.ctx.fill();
         });
+    }
 
+    animate() {
+        if (this.motionPreference.matches) {
+            this.animationId = null;
+            this.drawFrame(false);
+            return;
+        }
+
+        this.drawFrame(true);
         this.animationId = requestAnimationFrame(this.animate);
+    }
+
+    handleMotionPreferenceChange(event) {
+        if (event.matches) {
+            if (this.animationId !== null) {
+                cancelAnimationFrame(this.animationId);
+            }
+
+            this.animationId = null;
+            this.drawFrame(false);
+        } else if (this.animationId === null) {
+            this.animate();
+        }
     }
 }
 
-// ==========================================
 // 4. GAME STATE ENGINE
 // ==========================================
 class QuizQuest {
