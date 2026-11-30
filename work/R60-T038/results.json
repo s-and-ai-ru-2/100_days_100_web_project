@@ -1,0 +1,136 @@
+{
+  "task": "R60-T038",
+  "description": "Keep fixture text as text: public/SQLVisulizer",
+  "page": "public/SQLVisulizer/index.html",
+  "anchors": [
+    "#theme-toggle",
+    "#save-query",
+    "#load-query",
+    "#table-list"
+  ],
+  "toolVersions": {
+    "node": "v26.13.1",
+    "playwright": "1.65.1"
+  },
+  "timestamp": "2026-11-30T19:17:39.663Z",
+  "results": {
+    "passed": 10,
+    "failed": 0,
+    "checks": [
+      {
+        "name": "Anchors & layout present",
+        "status": "PASS",
+        "expected": {
+          "themeBtnCount": 1,
+          "saveBtnCount": 1,
+          "loadBtnCount": 1,
+          "tableItemCount": ">=3",
+          "mainDisplay": "grid"
+        },
+        "actual": {
+          "themeBtnCount": 1,
+          "saveBtnCount": 1,
+          "loadBtnCount": 1,
+          "tableItemCount": 4,
+          "mainDisplay": "grid"
+        }
+      },
+      {
+        "name": "Theme toggle flips data-theme",
+        "status": "PASS",
+        "expected": {
+          "initialTheme": "light",
+          "expectedNext": "dark"
+        },
+        "actual": {
+          "initialTheme": "light",
+          "toggledTheme": "dark"
+        }
+      },
+      {
+        "name": "Sample table modal opens",
+        "status": "PASS",
+        "expected": {
+          "modalVisible": true,
+          "modalRows": ">0"
+        },
+        "actual": {
+          "modalVisible": true,
+          "modalRows": 8
+        }
+      },
+      {
+        "name": "No page errors (baseline)",
+        "status": "PASS",
+        "expected": 0,
+        "actual": 0
+      },
+      {
+        "name": "Editor highlight escapes HTML payload",
+        "status": "PASS",
+        "expected": {
+          "includesPayload": true,
+          "injectedImg": 0,
+          "xssTriggered": false
+        },
+        "actual": {
+          "includesPayload": true,
+          "injectedImgInHighlight": 0,
+          "xssAfterHighlight": false
+        }
+      },
+      {
+        "name": "Save/Load preserves payload as plain text",
+        "status": "PASS",
+        "expected": {
+          "loadedValue": "SELECT name FROM <img src=x onerror=\"window.__xssTriggered=true\">;",
+          "injectedImg": 0
+        },
+        "actual": {
+          "loadedValue": "SELECT name FROM <img src=x onerror=\"window.__xssTriggered=true\">;",
+          "injectedImgAfterLoad": 0
+        }
+      },
+      {
+        "name": "Parse error renders safely without HTML injection",
+        "status": "PASS",
+        "expected": {
+          "parseErrVisible": true,
+          "injectedImg": 0,
+          "xssTriggered": false
+        },
+        "actual": {
+          "parseErrVisible": true,
+          "injectedImgInError": 0,
+          "xssAfterRun": false
+        }
+      },
+      {
+        "name": "No page errors (payload test)",
+        "status": "PASS",
+        "expected": 0,
+        "actual": 0
+      },
+      {
+        "name": "Valid query execution & rich HTML explanation",
+        "status": "PASS",
+        "expected": {
+          "stepStartsWith": "Step 1 /",
+          "strongCount": ">0",
+          "tableCount": ">0"
+        },
+        "actual": {
+          "stepText": "Step 1 / 7",
+          "strongCount": 1,
+          "tableCount": 1
+        }
+      },
+      {
+        "name": "No page errors (valid query)",
+        "status": "PASS",
+        "expected": 0,
+        "actual": 0
+      }
+    ]
+  }
+}
