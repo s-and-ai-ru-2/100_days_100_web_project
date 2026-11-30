@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { toast } from "react-toastify";
+import { isCameraSupported } from "@/utils/camera";
 
 const CameraModal = ({ onCapture, onClose }) => {
   const videoRef = useRef(null);
@@ -11,6 +12,7 @@ const CameraModal = ({ onCapture, onClose }) => {
   const [capturedImage, setCapturedImage] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
   const [hasMultipleCameras, setHasMultipleCameras] = useState(false);
+  const [unsupported, setUnsupported] = useState(false);
 
   const stopStream = useCallback(() => {
     if (streamRef.current) {
@@ -24,6 +26,16 @@ const CameraModal = ({ onCapture, onClose }) => {
       stopStream(); // fully stop the previous stream before requesting a new one
 
       if (!isMountedRef.current) return;
+
+      // ── Feature detection: guard against missing getUserMedia ──
+      if (!isCameraSupported()) {
+        if (isMountedRef.current) {
+          setUnsupported(true);
+          setIsLoading(false);
+        }
+        return;
+      }
+
       setIsLoading(true);
       setCapturedImage(null);
 
@@ -58,7 +70,7 @@ const CameraModal = ({ onCapture, onClose }) => {
         if (isMountedRef.current) {
           setHasMultipleCameras(videoDevices.length > 1);
         }
-      } catch (err) {
+      } catch {
         if (isMountedRef.current) {
           toast.error("Camera access denied or unavailable.");
           onClose();
@@ -171,14 +183,38 @@ const CameraModal = ({ onCapture, onClose }) => {
         </div>
 
         <div className="camera-viewport">
-          {isLoading && (
+          {/* ── Unsupported-browser fallback ── */}
+          {unsupported && (
+            <div className="camera-unsupported" data-testid="camera-unsupported">
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path
+                  d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                />
+                <line x1="1" y1="1" x2="23" y2="23" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+              </svg>
+              <p className="camera-unsupported-title">Camera not supported</p>
+              <p className="camera-unsupported-text">
+                Your browser does not support the camera feature.
+                Please use the file upload option instead, or try a modern browser
+                such as Chrome, Firefox, or Edge.
+              </p>
+              <button className="cam-action-btn retake" onClick={onClose} type="button">
+                Close
+              </button>
+            </div>
+          )}
+
+          {isLoading && !unsupported && (
             <div className="camera-loading">
               <div className="cam-spinner" />
               <p>Starting camera...</p>
             </div>
           )}
 
-          {!capturedImage ? (
+          {!capturedImage && !unsupported ? (
             <video
               ref={videoRef}
               autoPlay
@@ -207,7 +243,7 @@ const CameraModal = ({ onCapture, onClose }) => {
         </div>
 
         <div className="camera-controls">
-          {!capturedImage ? (
+          {unsupported ? null : !capturedImage ? (
             <>
               <div className="cam-side-btn">
                 {hasMultipleCameras && (
