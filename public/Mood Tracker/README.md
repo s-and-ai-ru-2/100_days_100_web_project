@@ -107,4 +107,13 @@ You are free to modify and use this project for personal development and practic
 
 ---
 
+## 📐 Layout regression check (R60-T022)
 
+Checks the page at 360×800 and 1280×800 for horizontal overflow (including very long journal text), clipped controls and content order. Run from the repository root:
+
+```bash
+npm i --no-save playwright bootstrap@5.3.3 && npx playwright install chromium
+node tests/course/r60-t022.mjs
+```
+
+The test starts its own local static server, freezes the clock, serves Bootstrap from `node_modules`, stubs Chart.js and needs no network. It exits non-zero if any assertion fails.

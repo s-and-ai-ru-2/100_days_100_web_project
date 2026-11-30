@@ -1,0 +1,47 @@
+viewport 360x800
+  ✓ 360px · empty storage · #mood: no horizontal overflow
+  ✓ 360px · empty storage · #analysis: no horizontal overflow
+  ✓ 360px · empty storage · #journal: no horizontal overflow
+  ✓ 360px · empty storage · #insights: no horizontal overflow
+  ✓ 360px · empty storage · #trends: no horizontal overflow
+  ✓ 360px · empty storage: no unexpected page errors
+  ✓ 360px · long-text journal fixture · #mood: no horizontal overflow
+  ✓ 360px · long-text journal fixture · #analysis: no horizontal overflow
+  ✗ 360px · long-text journal fixture · #journal: no horizontal overflow
+      .main scrollWidth 1672 > 360
+  ✓ 360px · long-text journal fixture · #insights: no horizontal overflow
+  ✓ 360px · long-text journal fixture · #trends: no horizontal overflow
+  ✓ 360px · long-text journal fixture: no unexpected page errors
+  ✗ 360px: mood buttons stay compact (≤ 64px) and are fully visible
+      mood button 282×50
+  ✓ 360px: form controls are inside the card and not clipped
+  ✓ 360px: content order is stats → section header → card → Save Entry
+  ✓ 360px: #sidebar is an off-canvas drawer opened by ☰ and closed by #mobileOverlay
+  ✓ 360px: #currentDate / #currentTime use the frozen clock
+  ✓ 360px: no unexpected page errors
+viewport 1280x800
+  ✓ 1280px · empty storage · #mood: no horizontal overflow
+  ✓ 1280px · empty storage · #analysis: no horizontal overflow
+  ✓ 1280px · empty storage · #journal: no horizontal overflow
+  ✓ 1280px · empty storage · #insights: no horizontal overflow
+  ✓ 1280px · empty storage · #trends: no horizontal overflow
+  ✓ 1280px · empty storage: no unexpected page errors
+  ✓ 1280px · long-text journal fixture · #mood: no horizontal overflow
+  ✓ 1280px · long-text journal fixture · #analysis: no horizontal overflow
+  ✗ 1280px · long-text journal fixture · #journal: no horizontal overflow
+      elements outside viewport: div.stats-grid [79..1747], div.stat-card [923..1325], h3#avgStress [946..1302], div.stat-card [1345..1747], span [1368..1484], h3#avgMood [1368..1724], section#journal.section.active [79..1747], div.section-header [79..1747], h1 [79..1747], p [79..1747]
+  ✓ 1280px · long-text journal fixture · #insights: no horizontal overflow
+  ✓ 1280px · long-text journal fixture · #trends: no horizontal overflow
+  ✓ 1280px · long-text journal fixture: no unexpected page errors
+  ✗ 1280px: mood buttons stay compact (≤ 64px) and are fully visible
+      mood button 164×60
+  ✓ 1280px: form controls are inside the card and not clipped
+  ✓ 1280px: content order is stats → section header → card → Save Entry
+  ✓ 1280px: sidebar keeps its width beside main; stats in one row
+  ✓ 1280px: sidebar is the only scroll region and scrolls vertically only
+  ✓ 1280px: #currentDate / #currentTime use the frozen clock
+  ✓ 1280px: no unexpected page errors
+  ✓ both widths show the same content in every section
+
+34 passed, 4 failed
+exit=1

@@ -505,3 +505,54 @@ button {
   background: linear-gradient(135deg, var(--primary), var(--primary-light));
   color: white;
 }
+
+/* =========================
+   LAYOUT GUARDS (R60-T022)
+========================= */
+
+/* Flex children default to min-width:auto, so one long unbroken word in a
+   journal entry widened .main past the viewport and squeezed the sidebar.
+   body{overflow-x:hidden} then silently clipped the content. */
+.sidebar {
+  flex-shrink: 0;
+}
+
+.main {
+  min-width: 0;
+}
+
+#entriesList {
+  padding-left: 0;
+}
+
+#entriesList li,
+.preview-box,
+#insightBox {
+  overflow-wrap: anywhere;
+}
+
+/* `.card button` (full-width Save button style) out-ranked `.mood-btn`,
+   turning the five mood buttons into full-width bars that stacked on
+   phones. Restore the intended square buttons. */
+.card .mood-btn {
+  width: 60px;
+  height: 60px;
+  margin-top: 0;
+  padding: 0;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.08);
+  flex: 0 0 auto;
+}
+
+@media (max-width: 480px) {
+  .card .mood-btn {
+    width: 50px;
+    height: 50px;
+  }
+}
+
+/* The click handler already adds .selected; give it a visible state. */
+.card .mood-btn.selected {
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  box-shadow: 0 0 0 2px var(--primary-light);
+}
