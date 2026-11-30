@@ -139,3 +139,13 @@ The website works smoothly on:
 
 This project is created for educational and portfolio purposes.
 
+## 🧪 Deterministic browser check (R60-T025)
+
+Runs the carousel (`#next`, `#prev`, arrow keys, planet menu, `#theme-toggle`) in two fresh browser contexts and asserts the same DOM state. three.js, fonts, the clock and `Math.random` are replaced with local fixtures, so no CDN or API is needed. Run from the repository root:
+
+```bash
+npm i --no-save playwright three@0.128.0 && npx playwright install chromium
+node tests/course/r60-t025.mjs
+```
+
+It exits non-zero if any assertion fails. It also checks that the page still works when WebGL is unavailable.

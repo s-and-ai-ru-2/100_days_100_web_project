@@ -1,0 +1,13 @@
+software WebGL: two fresh contexts
+  ✓ expected DOM state after each step
+  ✓ star field consumed the seeded random sequence (canvas rendered)
+  ✓ two fresh contexts produce the same asserted DOM state at every step
+  ✓ two fresh contexts produce byte-identical screenshots (page layer, WebGL canvas hidden)
+  ✓ no request depends on a public CDN/API (only the two local fixtures)
+  ✓ software WebGL: no unexpected page errors
+WebGL disabled
+  ✓ without WebGL the star field is skipped and the carousel still works
+  ✓ without WebGL there is no uncaught error
+
+8 passed, 0 failed
+exit=0

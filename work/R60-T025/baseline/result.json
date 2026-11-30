@@ -1,0 +1,43 @@
+{
+  "page": "/public/Carousel%20Solar%20System/index.html",
+  "now": "2026-11-30T10:00:00.000Z",
+  "seed": 24301,
+  "passed": 6,
+  "failed": 2,
+  "results": [
+    {
+      "name": "expected DOM state after each step",
+      "ok": false,
+      "error": "#next ×3: scrollY 98\n\n98 !== 0\n"
+    },
+    {
+      "name": "star field consumed the seeded random sequence (canvas rendered)",
+      "ok": true
+    },
+    {
+      "name": "two fresh contexts produce the same asserted DOM state at every step",
+      "ok": true
+    },
+    {
+      "name": "two fresh contexts produce byte-identical screenshots (page layer, WebGL canvas hidden)",
+      "ok": true
+    },
+    {
+      "name": "no request depends on a public CDN/API (only the two local fixtures)",
+      "ok": true
+    },
+    {
+      "name": "software WebGL: no unexpected page errors",
+      "ok": true
+    },
+    {
+      "name": "without WebGL the star field is skipped and the carousel still works",
+      "ok": true
+    },
+    {
+      "name": "without WebGL there is no uncaught error",
+      "ok": false,
+      "error": "console.error: THREE.WebGLRenderer: Error creating WebGL context. | pageerror: Error creating WebGL context."
+    }
+  ]
+}
