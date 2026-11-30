@@ -2,11 +2,13 @@ import { memo, useCallback, useRef, useState } from "react";
 import { useDropzone } from "react-dropzone";
 import { toast } from "react-toastify";
 import CameraModal from "./CameraModal";
+import { isCameraSupported } from "@/utils/camera";
 import { MAX_FILE_SIZE } from "@/utils/constants";
 
 const FileUploader = memo(({ uploadedFile, setUploadedFile }) => {
   const [showCamera, setShowCamera] = useState(false);
   const fileInputRef = useRef(null);
+  const cameraSupported = isCameraSupported();
 
   const onDrop = useCallback(
     (acceptedFiles, rejectedFiles) => {
@@ -156,10 +158,12 @@ const FileUploader = memo(({ uploadedFile, setUploadedFile }) => {
             </div>
 
             <button
-              className="camera-trigger"
+              className={`camera-trigger${!cameraSupported ? " camera-trigger-disabled" : ""}`}
               onClick={() => setShowCamera(true)}
               type="button"
-              title="Take a photo"
+              title={cameraSupported ? "Take a photo" : "Camera is not supported in this browser"}
+              disabled={!cameraSupported}
+              data-testid="camera-trigger"
             >
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
                 <path
@@ -178,6 +182,11 @@ const FileUploader = memo(({ uploadedFile, setUploadedFile }) => {
                 />
               </svg>
               Take Photo
+              {!cameraSupported && (
+                <span className="camera-unsupported-badge" data-testid="camera-unsupported-badge">
+                  (unsupported)
+                </span>
+              )}
             </button>
           </>
         )}

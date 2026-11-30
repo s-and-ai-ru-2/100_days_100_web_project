@@ -1,0 +1,82 @@
+{
+  "task": "R60-T036",
+  "description": "Handle unsupported browser feature: navigator.mediaDevices.getUserMedia",
+  "page": "public/SnapScribe/index.html",
+  "feature": "MediaDevices.getUserMedia (Camera API)",
+  "toolVersions": {
+    "node": "v26.13.1",
+    "playwright": "latest (via npx)"
+  },
+  "timestamp": "2026-11-30T11:33:59.033Z",
+  "results": {
+    "passed": 13,
+    "failed": 0,
+    "tests": [
+      {
+        "name": "Baseline render",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "name": "No page errors (baseline)",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "name": "Camera trigger enabled (feature-present)",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "name": "No page errors (feature-present)",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "name": "Camera trigger disabled (feature-absent)",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "name": "Unsupported badge shown",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "name": "Camera trigger title indicates unsupported",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "name": "No page errors (feature-absent)",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "name": "Camera modal unsupported notice",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "name": "No page errors (modal unsupported)",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "name": "Dropzone present when camera unsupported",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "name": "Dropzone has instructional text",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "name": "@supports backdrop-filter applied",
+        "status": "PASS",
+        "detail": ""
+      }
+    ]
+  }
+}

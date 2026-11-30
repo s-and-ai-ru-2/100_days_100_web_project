@@ -944,3 +944,56 @@ body::-webkit-scrollbar {
   transform: translateY(-1px);
   box-shadow: 0 6px 20px rgba(5, 150, 105, 0.4);
 }
+
+/* ── Camera unsupported fallback ── */
+.camera-unsupported {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: var(--bg-surface);
+  color: var(--text-muted);
+  text-align: center;
+  padding: 2rem 1.5rem;
+  z-index: 2;
+}
+.camera-unsupported-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+.camera-unsupported-text {
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.6;
+  max-width: 320px;
+}
+
+.camera-trigger-disabled {
+  opacity: 0.45;
+  cursor: not-allowed !important;
+}
+.camera-trigger-disabled:hover {
+  border-color: var(--border) !important;
+  color: var(--text-secondary) !important;
+  background: rgba(255, 255, 255, 0.03) !important;
+}
+
+.camera-unsupported-badge {
+  font-size: 10px;
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+/* ── @supports fallback for backdrop-filter ── */
+@supports not (backdrop-filter: blur(20px)) {
+  .app-card {
+    background: rgba(14, 17, 32, 0.97);
+  }
+  .camera-backdrop {
+    background: rgba(0, 0, 0, 0.92);
+  }
+}
