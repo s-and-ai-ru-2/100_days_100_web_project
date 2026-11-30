@@ -180,3 +180,13 @@ This project is open source and available under the MIT License.
 ---
 
 ### ⭐ If you found this project useful, consider giving it a star!
+
+---
+
+## 🧪 Automated Empty & Error State Checks
+
+From the repository root, run the Playwright regression test (verifies corrupt storage recovery, empty market feed fallback/recovery, failed external font/icon asset fallback, and `#themeToggle`, `#balance`, `#portfolioValue`, `#pl` assertions):
+
+```bash
+node tests/course/r60-t033.mjs
+```

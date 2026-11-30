@@ -32,15 +32,24 @@ let history = [];
 let prices = {};
 let priceChanges = {};
 
-/* LOAD SAVED */
-const saved = JSON.parse(localStorage.getItem("stockSim"));
-if(saved){
-  balance=saved.balance;
-  portfolio=saved.portfolio;
-  history=saved.history;
-  
+/* LOAD SAVED (with safe fallback on corrupt/empty storage) */
+let saved = null;
+try {
+  const rawSaved = localStorage.getItem("stockSim");
+  if (rawSaved) {
+    saved = JSON.parse(rawSaved);
+  }
+} catch (err) {
+  console.warn("Invalid saved simulator state, resetting to defaults:", err);
+  localStorage.removeItem("stockSim");
+}
+if (saved && typeof saved === "object") {
+  balance = typeof saved.balance === "number" && Number.isFinite(saved.balance) ? saved.balance : BASE_BALANCE;
+  portfolio = saved.portfolio && typeof saved.portfolio === "object" && !Array.isArray(saved.portfolio) ? saved.portfolio : {};
+  history = Array.isArray(saved.history) ? saved.history : [];
+
   // Load saved prices into market engine if available
-  if(saved.priceHistory){
+  if (saved.priceHistory && typeof saved.priceHistory === "object") {
     marketEngine.priceHistory = saved.priceHistory;
   }
 }
@@ -71,8 +80,22 @@ function loadMarket(){
 }
 
 /* RENDER */
+function reloadMarketFallback(){
+  marketEngine.initializePrices();
+  prices = marketEngine.getCurrentPrices();
+  STOCKS.forEach(stock => {
+    priceChanges[stock.symbol] = 0;
+  });
+  renderMarket();
+  renderMarketInfo();
+  renderNews();
+  renderAll();
+  save();
+}
+
 function renderMarket(){
   market.innerHTML="";
+  let renderedRows = 0;
   STOCKS.forEach(stock=>{
     const s = stock.symbol;
     const price = prices[s];
@@ -85,6 +108,7 @@ function renderMarket(){
     const changeClass = change >= 0 ? 'positive' : 'negative';
     const changeIcon = change >= 0 ? '▲' : '▼';
     
+    renderedRows++;
     market.innerHTML+=`
       <tr>
         <td>
@@ -101,6 +125,15 @@ function renderMarket(){
         </td>
       </tr>`;
   });
+  if (renderedRows === 0) {
+    market.innerHTML = `
+      <tr id="marketEmptyState">
+        <td colspan="3" style="text-align:center;padding:24px;color:var(--text-secondary);">
+          <p style="margin-bottom:12px;">No live market quotes available right now.</p>
+          <button type="button" id="btnReloadMarket" class="buy" onclick="reloadMarketFallback()">Reload Market Feed</button>
+        </td>
+      </tr>`;
+  }
 }
 
 function renderPortfolio(){
