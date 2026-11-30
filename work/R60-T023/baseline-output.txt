@@ -1,0 +1,28 @@
+fixture: search with no matches (mock data)
+  ✓ baseline data renders 9 cards (4 live/upcoming + 5 recent)
+  ✗ search "zzzz" shows a "No matches" message in every section
+      live-matches has no empty-state message: []
+  ✗ a partial match shows the message only where nothing matches
+      Expected values to be strictly equal:
+  ✓ clearing the search recovers all cards and removes the messages
+  ✓ #toggleTheme still toggles the theme
+  ✓ mock mode: no page errors and no network requests
+fixture: API returns HTTP 500, then the restored fixture
+  ✗ live and upcoming show an error alert with a "Try again" button
+      API mode was not used
+  ✓ recent matches are not stuck on "Loading…" after the failure
+  ✓ only the expected, handled errors are logged (no uncaught error)
+  ✗ "Try again" with the restored fixture recovers
+      locator.focus: Timeout 5000ms exceeded.
+  ✓ API mode: no requests other than the API fixture
+fixture: API returns an empty list
+  ✗ empty data shows "No live matches" and "No upcoming fixtures"
+      Expected values to be strictly deep-equal:
+  ✓ empty data: no page errors
+fixture: search typed while loading (mock data)
+  ✗ a search typed before data arrives is applied to the rendered cards
+      Expected values to be strictly deep-equal:
+  ✓ search-during-load: no page errors
+
+9 passed, 6 failed
+exit=1

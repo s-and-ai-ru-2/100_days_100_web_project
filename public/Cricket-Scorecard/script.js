@@ -5,10 +5,14 @@
 // Get a free API key from:
 // https://api.cricapi.com/
 
-const API_KEY = "YOUR_API_KEY_HERE";
+// Optional override (e.g. for tests or a local config script):
+//   window.CRICKET_CONFIG = { apiKey: "...", useMockData: false };
+const CONFIG = window.CRICKET_CONFIG || {};
+
+const API_KEY = CONFIG.apiKey || "YOUR_API_KEY_HERE";
 
 // Set to false after adding a valid API key
-const USE_MOCK_DATA = true;
+const USE_MOCK_DATA = CONFIG.useMockData ?? true;
 
 // =====================================
 // MOCK DATA
@@ -144,6 +148,7 @@ const searchInput =
 // =====================================
 
 async function fetchMatches() {
+  showLoading();
   try {
     let matches = [];
     if (USE_MOCK_DATA) {
@@ -165,11 +170,46 @@ async function fetchMatches() {
 
   } catch (error) {
     console.error(error);
-    liveMatchesContainer.innerHTML =
-      "<p style='color:red'>Failed to load live matches.</p>";
-    upcomingMatchesContainer.innerHTML =
-      "<p style='color:red'>Failed to load upcoming fixtures.</p>";
+    showError(liveMatchesContainer, "Failed to load live matches.");
+    showError(upcomingMatchesContainer, "Failed to load upcoming fixtures.");
+    // Recent results are local data, so they can still be shown.
+    renderRecent();
+    applySearch();
   }
+}
+
+// =====================================
+// LOADING / ERROR / EMPTY STATES
+// =====================================
+
+function stateMessage(text, className) {
+  const p = document.createElement("p");
+  p.className = `state-message ${className}`;
+  p.textContent = text;
+  return p;
+}
+
+function showLoading() {
+  liveMatchesContainer.replaceChildren(
+    stateMessage("Loading live scores...", "loading"));
+  upcomingMatchesContainer.replaceChildren(
+    stateMessage("Loading upcoming fixtures...", "loading"));
+  recentMatchesContainer.replaceChildren(
+    stateMessage("Loading recent matches...", "loading"));
+}
+
+function showError(container, text) {
+  const box = document.createElement("div");
+  box.className = "state-message state-error";
+  box.setAttribute("role", "alert");
+  box.append(text, " ");
+  const retry = document.createElement("button");
+  retry.type = "button";
+  retry.className = "retry-btn";
+  retry.textContent = "Try again";
+  retry.addEventListener("click", fetchMatches);
+  box.append(retry);
+  container.replaceChildren(box);
 }
 
 // =====================================
@@ -208,7 +248,14 @@ function renderMatches(matches) {
       );
     });
   }
-if (!recentMatches.length) {
+  renderRecent();
+  // Re-apply a search the user typed while matches were loading.
+  applySearch();
+}
+
+function renderRecent() {
+  recentMatchesContainer.innerHTML = "";
+  if (!recentMatches.length) {
     recentMatchesContainer.innerHTML =
       "<p>No recent matches available.</p>";
   } else {
@@ -316,11 +363,30 @@ function toggleTheme() {
 // =====================================
 
 function filterCards(query) {
-  const allCards = document.querySelectorAll(".match-card");
-  allCards.forEach(card => {
-    const teamName = card.querySelector(".match-teams").textContent.toLowerCase();
-    card.style.display = teamName.includes(query) ? "block" : "none";
-  });
+  [liveMatchesContainer, upcomingMatchesContainer, recentMatchesContainer]
+    .forEach(container => {
+      const cards = container.querySelectorAll(".match-card");
+      let visible = 0;
+      cards.forEach(card => {
+        const teamName = card.querySelector(".match-teams").textContent.toLowerCase();
+        const match = teamName.includes(query);
+        card.style.display = match ? "block" : "none";
+        if (match) visible++;
+      });
+
+      // Empty search result: say so instead of leaving a blank section.
+      container.querySelector(".no-results")?.remove();
+      if (cards.length && !visible) {
+        const msg = stateMessage(
+          `No matches for "${searchInput.value.trim()}".`, "no-results");
+        msg.setAttribute("role", "status");
+        container.appendChild(msg);
+      }
+    });
+}
+
+function applySearch() {
+  filterCards(searchInput.value.trim().toLowerCase());
 }
 
 // =====================================
@@ -336,9 +402,6 @@ document.addEventListener(
       "click",
       toggleTheme
     );
-    searchInput.addEventListener("input", () => {
-      const query = searchInput.value.toLowerCase();
-      filterCards(query);
-    });
+    searchInput.addEventListener("input", applySearch);
   }
 );

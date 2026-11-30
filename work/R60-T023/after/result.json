@@ -1,0 +1,67 @@
+{
+  "page": "/public/Cricket-Scorecard/index.html",
+  "passed": 15,
+  "failed": 0,
+  "results": [
+    {
+      "name": "baseline data renders 9 cards (4 live/upcoming + 5 recent)",
+      "ok": true
+    },
+    {
+      "name": "search \"zzzz\" shows a \"No matches\" message in every section",
+      "ok": true
+    },
+    {
+      "name": "a partial match shows the message only where nothing matches",
+      "ok": true
+    },
+    {
+      "name": "clearing the search recovers all cards and removes the messages",
+      "ok": true
+    },
+    {
+      "name": "#toggleTheme still toggles the theme",
+      "ok": true
+    },
+    {
+      "name": "mock mode: no page errors and no network requests",
+      "ok": true
+    },
+    {
+      "name": "live and upcoming show an error alert with a \"Try again\" button",
+      "ok": true
+    },
+    {
+      "name": "recent matches are not stuck on \"Loading…\" after the failure",
+      "ok": true
+    },
+    {
+      "name": "only the expected, handled errors are logged (no uncaught error)",
+      "ok": true
+    },
+    {
+      "name": "\"Try again\" with the restored fixture recovers",
+      "ok": true
+    },
+    {
+      "name": "API mode: no requests other than the API fixture",
+      "ok": true
+    },
+    {
+      "name": "empty data shows \"No live matches\" and \"No upcoming fixtures\"",
+      "ok": true
+    },
+    {
+      "name": "empty data: no page errors",
+      "ok": true
+    },
+    {
+      "name": "a search typed before data arrives is applied to the rendered cards",
+      "ok": true
+    },
+    {
+      "name": "search-during-load: no page errors",
+      "ok": true
+    }
+  ]
+}

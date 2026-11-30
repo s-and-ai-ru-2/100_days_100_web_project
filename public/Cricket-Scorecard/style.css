@@ -229,6 +229,38 @@ body {
   color: var(--text-muted);
   grid-column: 1 / -1;
 }
+
+/* Empty / error states (span the whole grid row) */
+.state-message {
+  grid-column: 1 / -1;
+  text-align: center;
+  color: var(--text-muted);
+  padding: 1rem;
+}
+
+.state-error {
+  color: var(--text-main);
+  background: var(--card-bg);
+  border: 1px solid var(--live-color);
+  border-left-width: 4px;
+  border-radius: 8px;
+}
+
+.retry-btn {
+  margin-left: 0.5rem;
+  padding: 0.35rem 0.9rem;
+  border: none;
+  border-radius: 6px;
+  background: var(--primary-color);
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+
+.retry-btn:focus-visible {
+  outline: 2px solid var(--live-color);
+  outline-offset: 2px;
+}
 /* =========================
   MOBILE
 ========================= */

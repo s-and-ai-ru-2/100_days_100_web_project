@@ -1,0 +1,73 @@
+{
+  "page": "/public/Cricket-Scorecard/index.html",
+  "passed": 9,
+  "failed": 6,
+  "results": [
+    {
+      "name": "baseline data renders 9 cards (4 live/upcoming + 5 recent)",
+      "ok": true
+    },
+    {
+      "name": "search \"zzzz\" shows a \"No matches\" message in every section",
+      "ok": false,
+      "error": "live-matches has no empty-state message: []"
+    },
+    {
+      "name": "a partial match shows the message only where nothing matches",
+      "ok": false,
+      "error": "Expected values to be strictly equal:\n\n0 !== 1\n"
+    },
+    {
+      "name": "clearing the search recovers all cards and removes the messages",
+      "ok": true
+    },
+    {
+      "name": "#toggleTheme still toggles the theme",
+      "ok": true
+    },
+    {
+      "name": "mock mode: no page errors and no network requests",
+      "ok": true
+    },
+    {
+      "name": "live and upcoming show an error alert with a \"Try again\" button",
+      "ok": false,
+      "error": "API mode was not used\n\n0 !== 1\n"
+    },
+    {
+      "name": "recent matches are not stuck on \"Loading…\" after the failure",
+      "ok": true
+    },
+    {
+      "name": "only the expected, handled errors are logged (no uncaught error)",
+      "ok": true
+    },
+    {
+      "name": "\"Try again\" with the restored fixture recovers",
+      "ok": false,
+      "error": "locator.focus: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#live-matches .retry-btn')\u001b[22m\n"
+    },
+    {
+      "name": "API mode: no requests other than the API fixture",
+      "ok": true
+    },
+    {
+      "name": "empty data shows \"No live matches\" and \"No upcoming fixtures\"",
+      "ok": false,
+      "error": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ []\n- [\n-   'No live matches available.'\n- ]\n"
+    },
+    {
+      "name": "empty data: no page errors",
+      "ok": true
+    },
+    {
+      "name": "a search typed before data arrives is applied to the rendered cards",
+      "ok": false,
+      "error": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    'India vs Australia, 1st Test',\n+   'England vs South Africa, 3rd ODI',\n+   'Pakistan vs New Zealand, 1st T20I',\n+   'West Indies vs Sri Lanka, 2nd Test',\n+   'India vs England, 2nd ODI',\n    'Australia vs South Africa, 1st T20I',\n+   'Pakistan vs Sri Lanka, 3rd Test',\n+   'West Indies vs Bangladesh, 2nd ODI',\n+   'Sri Lanka vs Afghanistan, 1st T20I'\n  ]\n"
+    },
+    {
+      "name": "search-during-load: no page errors",
+      "ok": true
+    }
+  ]
+}
