@@ -1,0 +1,164 @@
+{
+  "page": "/public/Mood%20Tracker/index.html",
+  "now": "2026-11-30T10:00:00.000Z",
+  "passed": 34,
+  "failed": 4,
+  "results": [
+    {
+      "name": "360px · empty storage · #mood: no horizontal overflow",
+      "ok": true
+    },
+    {
+      "name": "360px · empty storage · #analysis: no horizontal overflow",
+      "ok": true
+    },
+    {
+      "name": "360px · empty storage · #journal: no horizontal overflow",
+      "ok": true
+    },
+    {
+      "name": "360px · empty storage · #insights: no horizontal overflow",
+      "ok": true
+    },
+    {
+      "name": "360px · empty storage · #trends: no horizontal overflow",
+      "ok": true
+    },
+    {
+      "name": "360px · empty storage: no unexpected page errors",
+      "ok": true
+    },
+    {
+      "name": "360px · long-text journal fixture · #mood: no horizontal overflow",
+      "ok": true
+    },
+    {
+      "name": "360px · long-text journal fixture · #analysis: no horizontal overflow",
+      "ok": true
+    },
+    {
+      "name": "360px · long-text journal fixture · #journal: no horizontal overflow",
+      "ok": false,
+      "error": ".main scrollWidth 1672 > 360"
+    },
+    {
+      "name": "360px · long-text journal fixture · #insights: no horizontal overflow",
+      "ok": true
+    },
+    {
+      "name": "360px · long-text journal fixture · #trends: no horizontal overflow",
+      "ok": true
+    },
+    {
+      "name": "360px · long-text journal fixture: no unexpected page errors",
+      "ok": true
+    },
+    {
+      "name": "360px: mood buttons stay compact (≤ 64px) and are fully visible",
+      "ok": false,
+      "error": "mood button 282×50"
+    },
+    {
+      "name": "360px: form controls are inside the card and not clipped",
+      "ok": true
+    },
+    {
+      "name": "360px: content order is stats → section header → card → Save Entry",
+      "ok": true
+    },
+    {
+      "name": "360px: #sidebar is an off-canvas drawer opened by ☰ and closed by #mobileOverlay",
+      "ok": true
+    },
+    {
+      "name": "360px: #currentDate / #currentTime use the frozen clock",
+      "ok": true
+    },
+    {
+      "name": "360px: no unexpected page errors",
+      "ok": true
+    },
+    {
+      "name": "1280px · empty storage · #mood: no horizontal overflow",
+      "ok": true
+    },
+    {
+      "name": "1280px · empty storage · #analysis: no horizontal overflow",
+      "ok": true
+    },
+    {
+      "name": "1280px · empty storage · #journal: no horizontal overflow",
+      "ok": true
+    },
+    {
+      "name": "1280px · empty storage · #insights: no horizontal overflow",
+      "ok": true
+    },
+    {
+      "name": "1280px · empty storage · #trends: no horizontal overflow",
+      "ok": true
+    },
+    {
+      "name": "1280px · empty storage: no unexpected page errors",
+      "ok": true
+    },
+    {
+      "name": "1280px · long-text journal fixture · #mood: no horizontal overflow",
+      "ok": true
+    },
+    {
+      "name": "1280px · long-text journal fixture · #analysis: no horizontal overflow",
+      "ok": true
+    },
+    {
+      "name": "1280px · long-text journal fixture · #journal: no horizontal overflow",
+      "ok": false,
+      "error": "elements outside viewport: div.stats-grid [79..1747], div.stat-card [923..1325], h3#avgStress [946..1302], div.stat-card [1345..1747], span [1368..1484], h3#avgMood [1368..1724], section#journal.section.active [79..1747], div.section-header [79..1747], h1 [79..1747], p [79..1747]\n+ actual - expected\n\n+ [\n+   'div.stats-grid [79..1747]',\n+   'div.stat-card [923..1325]',\n+   'h3#avgStress [946..1302]',\n+   'div.stat-card [1345..1747]',\n+   'span [1368..1484]',\n+   'h3#avgMood [1368..1724]',\n+   'section#journal.section.active [79..1747]',\n+   'div.section-header [79..1747]',\n+   'h1 [79..1747]',\n+   'p [79..1747]'\n+ ]\n- []\n"
+    },
+    {
+      "name": "1280px · long-text journal fixture · #insights: no horizontal overflow",
+      "ok": true
+    },
+    {
+      "name": "1280px · long-text journal fixture · #trends: no horizontal overflow",
+      "ok": true
+    },
+    {
+      "name": "1280px · long-text journal fixture: no unexpected page errors",
+      "ok": true
+    },
+    {
+      "name": "1280px: mood buttons stay compact (≤ 64px) and are fully visible",
+      "ok": false,
+      "error": "mood button 164×60"
+    },
+    {
+      "name": "1280px: form controls are inside the card and not clipped",
+      "ok": true
+    },
+    {
+      "name": "1280px: content order is stats → section header → card → Save Entry",
+      "ok": true
+    },
+    {
+      "name": "1280px: sidebar keeps its width beside main; stats in one row",
+      "ok": true
+    },
+    {
+      "name": "1280px: sidebar is the only scroll region and scrolls vertically only",
+      "ok": true
+    },
+    {
+      "name": "1280px: #currentDate / #currentTime use the frozen clock",
+      "ok": true
+    },
+    {
+      "name": "1280px: no unexpected page errors",
+      "ok": true
+    },
+    {
+      "name": "both widths show the same content in every section",
+      "ok": true
+    }
+  ]
+}

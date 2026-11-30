@@ -1,0 +1,43 @@
+viewport 360x800
+  ✓ 360px · empty storage · #mood: no horizontal overflow
+  ✓ 360px · empty storage · #analysis: no horizontal overflow
+  ✓ 360px · empty storage · #journal: no horizontal overflow
+  ✓ 360px · empty storage · #insights: no horizontal overflow
+  ✓ 360px · empty storage · #trends: no horizontal overflow
+  ✓ 360px · empty storage: no unexpected page errors
+  ✓ 360px · long-text journal fixture · #mood: no horizontal overflow
+  ✓ 360px · long-text journal fixture · #analysis: no horizontal overflow
+  ✓ 360px · long-text journal fixture · #journal: no horizontal overflow
+  ✓ 360px · long-text journal fixture · #insights: no horizontal overflow
+  ✓ 360px · long-text journal fixture · #trends: no horizontal overflow
+  ✓ 360px · long-text journal fixture: no unexpected page errors
+  ✓ 360px: mood buttons stay compact (≤ 64px) and are fully visible
+  ✓ 360px: form controls are inside the card and not clipped
+  ✓ 360px: content order is stats → section header → card → Save Entry
+  ✓ 360px: #sidebar is an off-canvas drawer opened by ☰ and closed by #mobileOverlay
+  ✓ 360px: #currentDate / #currentTime use the frozen clock
+  ✓ 360px: no unexpected page errors
+viewport 1280x800
+  ✓ 1280px · empty storage · #mood: no horizontal overflow
+  ✓ 1280px · empty storage · #analysis: no horizontal overflow
+  ✓ 1280px · empty storage · #journal: no horizontal overflow
+  ✓ 1280px · empty storage · #insights: no horizontal overflow
+  ✓ 1280px · empty storage · #trends: no horizontal overflow
+  ✓ 1280px · empty storage: no unexpected page errors
+  ✓ 1280px · long-text journal fixture · #mood: no horizontal overflow
+  ✓ 1280px · long-text journal fixture · #analysis: no horizontal overflow
+  ✓ 1280px · long-text journal fixture · #journal: no horizontal overflow
+  ✓ 1280px · long-text journal fixture · #insights: no horizontal overflow
+  ✓ 1280px · long-text journal fixture · #trends: no horizontal overflow
+  ✓ 1280px · long-text journal fixture: no unexpected page errors
+  ✓ 1280px: mood buttons stay compact (≤ 64px) and are fully visible
+  ✓ 1280px: form controls are inside the card and not clipped
+  ✓ 1280px: content order is stats → section header → card → Save Entry
+  ✓ 1280px: sidebar keeps its width beside main; stats in one row
+  ✓ 1280px: sidebar is the only scroll region and scrolls vertically only
+  ✓ 1280px: #currentDate / #currentTime use the frozen clock
+  ✓ 1280px: no unexpected page errors
+  ✓ both widths show the same content in every section
+
+38 passed, 0 failed
+exit=0
