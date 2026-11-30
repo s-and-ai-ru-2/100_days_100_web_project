@@ -1,0 +1,11 @@
+# Stability: 10 consecutive runs of the fixed page
+8 passed, 0 failed
+8 passed, 0 failed
+8 passed, 0 failed
+8 passed, 0 failed
+8 passed, 0 failed
+8 passed, 0 failed
+8 passed, 0 failed
+8 passed, 0 failed
+8 passed, 0 failed
+8 passed, 0 failed

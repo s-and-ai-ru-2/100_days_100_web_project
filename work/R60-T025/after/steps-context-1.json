@@ -1,0 +1,199 @@
+[
+  {
+    "label": "load",
+    "state": {
+      "activeSlide": 0,
+      "activeCount": 1,
+      "activeTitle": "SUN",
+      "activeMini": 0,
+      "bodyClass": "",
+      "themeButton": "🌙",
+      "storedTheme": null,
+      "menuOpen": false,
+      "scrollY": 0,
+      "canvas": {
+        "w": 1280,
+        "h": 800
+      },
+      "random": {
+        "calls": 35364,
+        "sum": 17801.109522092
+      },
+      "opened": [],
+      "now": 1796032801500
+    }
+  },
+  {
+    "label": "#next ×3",
+    "state": {
+      "activeSlide": 3,
+      "activeCount": 1,
+      "activeTitle": "EARTH",
+      "activeMini": 3,
+      "bodyClass": "",
+      "themeButton": "🌙",
+      "storedTheme": null,
+      "menuOpen": false,
+      "scrollY": 0,
+      "canvas": {
+        "w": 1280,
+        "h": 800
+      },
+      "random": {
+        "calls": 35364,
+        "sum": 17801.109522092
+      },
+      "opened": [],
+      "now": 1796032802000
+    }
+  },
+  {
+    "label": "#prev",
+    "state": {
+      "activeSlide": 2,
+      "activeCount": 1,
+      "activeTitle": "VENUS",
+      "activeMini": 2,
+      "bodyClass": "",
+      "themeButton": "🌙",
+      "storedTheme": null,
+      "menuOpen": false,
+      "scrollY": 0,
+      "canvas": {
+        "w": 1280,
+        "h": 800
+      },
+      "random": {
+        "calls": 35364,
+        "sum": 17801.109522092
+      },
+      "opened": [],
+      "now": 1796032802500
+    }
+  },
+  {
+    "label": "ArrowRight",
+    "state": {
+      "activeSlide": 3,
+      "activeCount": 1,
+      "activeTitle": "EARTH",
+      "activeMini": 3,
+      "bodyClass": "",
+      "themeButton": "🌙",
+      "storedTheme": null,
+      "menuOpen": false,
+      "scrollY": 0,
+      "canvas": {
+        "w": 1280,
+        "h": 800
+      },
+      "random": {
+        "calls": 35364,
+        "sum": 17801.109522092
+      },
+      "opened": [],
+      "now": 1796032803000
+    }
+  },
+  {
+    "label": "#prev wraps from first slide",
+    "state": {
+      "activeSlide": 8,
+      "activeCount": 1,
+      "activeTitle": "NEPTUNE",
+      "activeMini": 8,
+      "bodyClass": "",
+      "themeButton": "🌙",
+      "storedTheme": null,
+      "menuOpen": false,
+      "scrollY": 0,
+      "canvas": {
+        "w": 1280,
+        "h": 800
+      },
+      "random": {
+        "calls": 35364,
+        "sum": 17801.109522092
+      },
+      "opened": [],
+      "now": 1796032803500
+    }
+  },
+  {
+    "label": "menu → 6th planet",
+    "state": {
+      "activeSlide": 5,
+      "activeCount": 1,
+      "activeTitle": "JUPITER",
+      "activeMini": 5,
+      "bodyClass": "",
+      "themeButton": "🌙",
+      "storedTheme": null,
+      "menuOpen": true,
+      "scrollY": 0,
+      "canvas": {
+        "w": 1280,
+        "h": 800
+      },
+      "random": {
+        "calls": 35364,
+        "sum": 17801.109522092
+      },
+      "opened": [],
+      "now": 1796032804000
+    }
+  },
+  {
+    "label": "#theme-toggle",
+    "state": {
+      "activeSlide": 5,
+      "activeCount": 1,
+      "activeTitle": "JUPITER",
+      "activeMini": 5,
+      "bodyClass": "light-theme",
+      "themeButton": "☀️",
+      "storedTheme": "light",
+      "menuOpen": false,
+      "scrollY": 0,
+      "canvas": {
+        "w": 1280,
+        "h": 800
+      },
+      "random": {
+        "calls": 35364,
+        "sum": 17801.109522092
+      },
+      "opened": [],
+      "now": 1796032804500
+    }
+  },
+  {
+    "label": "LEARN MORE (recorded, not opened)",
+    "state": {
+      "activeSlide": 5,
+      "activeCount": 1,
+      "activeTitle": "JUPITER",
+      "activeMini": 5,
+      "bodyClass": "light-theme",
+      "themeButton": "☀️",
+      "storedTheme": "light",
+      "menuOpen": false,
+      "scrollY": 0,
+      "canvas": {
+        "w": 1280,
+        "h": 800
+      },
+      "random": {
+        "calls": 35364,
+        "sum": 17801.109522092
+      },
+      "opened": [
+        [
+          "https://science.nasa.gov/jupiter/",
+          "_blank"
+        ]
+      ],
+      "now": 1796032805000
+    }
+  }
+]

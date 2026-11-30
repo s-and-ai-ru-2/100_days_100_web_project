@@ -43,9 +43,13 @@ document.addEventListener("click", (e) => {
       miniPlanets[currentIndex].classList.add("active");
     }
 
+    // Honour reduced-motion (also keeps automated checks deterministic).
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
     window.scrollTo({
       top: 0,
-      behavior: "smooth"
+      behavior: reduceMotion ? "auto" : "smooth"
     });
   }
 
@@ -66,22 +70,6 @@ document.addEventListener("click", (e) => {
     showSlide(index);
   });
 });
-
-function showSlide(index) {
-  slides.forEach(slide => slide.classList.remove("active"));
-  miniPlanets.forEach(planet => planet.classList.remove("active"));
-
-  if (index < 0) {
-    currentIndex = slides.length - 1;
-  } else if (index >= slides.length) {
-    currentIndex = 0;
-  } else {
-    currentIndex = index;
-  }
-
-  slides[currentIndex].classList.add("active");
-  miniPlanets[currentIndex].classList.add("active");
-}
 
   document.addEventListener("keydown", (e) => {
     if (e.key === "ArrowRight") {

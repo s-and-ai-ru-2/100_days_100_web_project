@@ -10,7 +10,16 @@
   /* ─────────────────────────────────────────────────────────────────────
      Renderer
   ───────────────────────────────────────────────────────────────────── */
-  const renderer = new THREE.WebGLRenderer({ antialias: true });
+  // WebGL can be unavailable (blocklisted GPU, disabled 3D APIs, some CI and
+  // remote-desktop sessions). The carousel works without the background, so
+  // skip it instead of throwing an uncaught error.
+  let renderer;
+  try {
+    renderer = new THREE.WebGLRenderer({ antialias: true });
+  } catch (err) {
+    console.warn('[three-bg] WebGL unavailable — star field skipped.', err && err.message);
+    return;
+  }
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   renderer.setSize(window.innerWidth, window.innerHeight);
 
