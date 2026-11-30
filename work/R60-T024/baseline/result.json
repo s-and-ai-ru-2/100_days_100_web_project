@@ -1,0 +1,60 @@
+{
+  "page": "/public/minimalist-kanban-board/index.html",
+  "passed": 7,
+  "failed": 5,
+  "results": [
+    {
+      "name": "seeded board renders once with matching counters",
+      "ok": true
+    },
+    {
+      "name": "loading app.js a second time does not throw",
+      "ok": false,
+      "error": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ [\n+   \"pageerror: Identifier 'STORAGE_KEY' has already been declared\"\n+ ]\n- []\n"
+    },
+    {
+      "name": "listener counts are unchanged after the second initialisation",
+      "ok": true
+    },
+    {
+      "name": "cards are not duplicated by the second initialisation",
+      "ok": true
+    },
+    {
+      "name": "#themeToggleBtn: one click flips the theme once, a second click restores it",
+      "ok": true
+    },
+    {
+      "name": "#addCardBtn → Enter twice on \"Confirm Task\" creates exactly one card",
+      "ok": false,
+      "error": "todo lane: seed_1,card_1796032800598,card_1796032800603\n\n3 !== 2\n"
+    },
+    {
+      "name": "two cards created in the same millisecond get distinct ids",
+      "ok": false,
+      "error": "Expected values to be strictly equal:\n\n5 !== 4\n"
+    },
+    {
+      "name": "deleting one of those cards removes exactly one",
+      "ok": false,
+      "error": "the other same-ms card was deleted too"
+    },
+    {
+      "name": "dragging a card into the same lane twice keeps one node and correct counters",
+      "ok": true
+    },
+    {
+      "name": "reload re-renders from storage without duplicates",
+      "ok": true
+    },
+    {
+      "name": "cleanup: no page timers left running",
+      "ok": true
+    },
+    {
+      "name": "no unexpected page errors",
+      "ok": false,
+      "error": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ [\n+   \"pageerror: Identifier 'STORAGE_KEY' has already been declared\"\n+ ]\n- []\n"
+    }
+  ]
+}

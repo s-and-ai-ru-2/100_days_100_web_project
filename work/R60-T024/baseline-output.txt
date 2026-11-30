@@ -1,0 +1,23 @@
+first initialisation
+  ✓ seeded board renders once with matching counters
+second initialisation (app.js loaded again)
+  ✗ loading app.js a second time does not throw
+      Expected values to be strictly deep-equal:
+  ✓ listener counts are unchanged after the second initialisation
+  ✓ cards are not duplicated by the second initialisation
+repeated interactions
+  ✓ #themeToggleBtn: one click flips the theme once, a second click restores it
+  ✗ #addCardBtn → Enter twice on "Confirm Task" creates exactly one card
+      todo lane: seed_1,card_1796032800598,card_1796032800603
+  ✗ two cards created in the same millisecond get distinct ids
+      Expected values to be strictly equal:
+  ✗ deleting one of those cards removes exactly one
+      the other same-ms card was deleted too
+  ✓ dragging a card into the same lane twice keeps one node and correct counters
+  ✓ reload re-renders from storage without duplicates
+  ✓ cleanup: no page timers left running
+  ✗ no unexpected page errors
+      Expected values to be strictly deep-equal:
+
+7 passed, 5 failed
+exit=1

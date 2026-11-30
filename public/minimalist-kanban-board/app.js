@@ -1,3 +1,10 @@
+// Wrapped in an IIFE with a guard so loading/initialising the script twice
+// (duplicate <script>, bfcache restore, demo harness) does not throw on the
+// redeclared consts or bind every listener a second time.
+(function initKanbanBoard() {
+if (window.__kanbanBoardInitialized) return;
+window.__kanbanBoardInitialized = true;
+
 // Local Storage Keys
 const STORAGE_KEY = "kanban_workspace_cards";
 
@@ -110,16 +117,28 @@ addCardBtn.addEventListener("click", () => {
   taskTitleInput.focus();
 });
 
-cancelModalBtn.addEventListener("click", () =>
-  cardModal.classList.remove("active"),
-);
+// Unique even when two cards are created in the same millisecond.
+let cardSeq = 0;
+function newCardId() {
+  cardSeq += 1;
+  return `card_${Date.now().toString(36)}_${cardSeq}`;
+}
+
+function closeModal() {
+  cardModal.classList.remove("active");
+  addCardBtn.focus();
+}
+
+cancelModalBtn.addEventListener("click", closeModal);
 
 submitCardBtn.addEventListener("click", () => {
+  // Ignore a repeated activation once the modal has already closed.
+  if (!cardModal.classList.contains("active")) return;
   const titleText = taskTitleInput.value.trim();
   if (!titleText) return;
 
   const newCard = {
-    id: "card_" + Date.now(),
+    id: newCardId(),
     title: titleText,
     tag: taskTagSelect.value,
     lane: "todo",
@@ -127,7 +146,7 @@ submitCardBtn.addEventListener("click", () => {
 
   cardsData.push(newCard);
   updateWorkspaceUI();
-  cardModal.classList.remove("active");
+  closeModal();
 });
 
 updateWorkspaceUI();
@@ -149,3 +168,4 @@ window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", (e)
     document.documentElement.setAttribute("data-theme", nextTheme);
   }
 });
+})();
