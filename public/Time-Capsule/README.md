@@ -106,6 +106,25 @@ in your preferred web browser.
 No build process or installation is required.
 
 ---
+## 🧪 Browser Regression Test
+
+This project includes a Playwright browser regression test for the Time Capsule feature.
+
+### Prerequisites
+
+- Node.js
+- Playwright
+- Chromium
+
+### Run the test
+
+From the repository root, run:
+
+```bash
+node tests/course/r60-t046.mjs
+```
+
+The test checks the Time Capsule feature's supported and unsupported storage paths.
 
 ## 🎯 How It Works
 

@@ -1,0 +1,9 @@
+PASS: Local server became ready
+PASS: Supported storage path creates and saves a capsule
+PASS: Duration input event updates the preview
+PASS: Form has visible, non-zero computed layout
+PASS: Capsule reveals the saved message
+PASS: No unexpected JavaScript page errors
+PASS: Unsupported storage displays the fallback message
+PASS: Capsule is not sealed when storage is unavailable
+PASS: No unexpected JavaScript page errors

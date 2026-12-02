@@ -1,0 +1,6 @@
+Supported: capsule is saved and revealed.
+Supported: duration preview updates after input.
+Supported: form is visible and has non-zero layout dimensions.
+Unsupported: useful storage fallback message is displayed.
+Unsupported: capsule is not sealed.
+Both paths: no unexpected JavaScript page errors.

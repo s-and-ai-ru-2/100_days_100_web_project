@@ -1,0 +1,3 @@
+Supported path: message=Hello Future Me; hours=0; minutes=0; seconds=5
+Unsupported path: message=Testing unsupported storage; seconds=10
+Unsupported condition: localStorage getter throws SecurityError

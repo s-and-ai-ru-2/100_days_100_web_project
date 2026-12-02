@@ -1,0 +1,10 @@
+Baseline observations recorded before source changes:
+
+1. Valid message with a 10-second timer:
+   Capsule was sealed successfully.
+
+2. Empty message:
+   Error displayed: Please write a message first.
+
+3. Timer below 5 seconds:
+   Error displayed: Set at least 5 seconds.

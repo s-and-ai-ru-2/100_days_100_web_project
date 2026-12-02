@@ -22,9 +22,15 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // Safely save capsules
-  function saveCapsules(capsules) {
+ function saveCapsules(capsules) {
+  try {
     localStorage.setItem('capsules', JSON.stringify(capsules));
+    return true;
+  } catch (error) {
+    console.error('Error saving capsules:', error);
+    return false;
   }
+}
 
   function totalMs() {
     const h = Math.max(0, parseInt(hrsEl.value) || 0);
@@ -142,10 +148,16 @@ document.addEventListener('DOMContentLoaded', () => {
       revealed: false,
     };
 
-    const capsules = getCapsules();
-    capsules.push(newCapsule);
+   const capsules = getCapsules();
+capsules.push(newCapsule);
 
-    saveCapsules(capsules);
+const saved = saveCapsules(capsules);
+
+if (!saved) {
+  errEl.textContent =
+    'Time Capsule storage is unavailable. Your message cannot be saved.';
+  return;
+}
 
     // Hide previous revealed message if visible
     messageReveal.classList.add('hidden');
